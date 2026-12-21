@@ -133,6 +133,34 @@ section{padding:56px 0 8px}
 .msg.bot{background:var(--bot);border-bottom-left-radius:6px;align-self:flex-start}
 .msg.user{background:var(--user);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
 .msg.typing{color:var(--muted);letter-spacing:2px}
+.msg.chat-package-wrap{max-width:96%;width:96%;white-space:normal;background:#fff;border:2px solid var(--teal);padding:16px}
+.chat-package h4{margin:0 0 6px;font-size:1.08rem;color:var(--teal-d)}
+.chat-package p{margin:6px 0}
+.chat-package ul{margin:8px 0;padding-left:20px}
+.chat-package .pkg-price{background:var(--bg2);border-radius:12px;padding:12px 14px;margin:10px 0}
+.chat-package .pkg-price b{font-size:1.15rem}
+.chat-package .pkg-time{background:color-mix(in srgb,var(--mustard) 14%,transparent);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:.92rem}
+.chat-package .pkg-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chat-package .pkg-actions a{text-decoration:none}
+.chat-package .pkg-note{font-size:.84rem;color:var(--muted)}
+.chat-package .pkg-filter{background:var(--bg2);border-radius:12px;padding:12px 14px;margin:10px 0}
+.chat-package .pkg-filter h5{margin:0 0 6px;font-size:.98rem}
+#plano-detalhe{display:none}
+#plano-detalhe.show{display:block}
+.plan-hero{background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;border-radius:22px;padding:34px;box-shadow:var(--shadow)}
+.plan-hero h2{color:#fff;margin:0 0 8px;font-size:2rem}
+.plan-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-top:22px}
+@media(max-width:820px){.plan-grid{grid-template-columns:1fr}.plan-hero{padding:24px}}
+.plan-card{background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;padding:22px;color:var(--ink)}
+.plan-card h3{margin-top:0}
+.plan-card ul{padding-left:20px}
+.plan-price{font-size:2rem;font-weight:800;color:var(--teal-d)}
+.plan-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.package-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.package-detail{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.package-detail h3{margin-top:0}
+.package-detail .pkg-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 6px}
 .chip{border:2px solid var(--teal);color:var(--teal-d);background:transparent;border-radius:999px;padding:9px 16px;font-weight:700;font-size:.92rem}
 .chip:hover{background:var(--teal);color:#fff}
@@ -431,6 +459,35 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
     </div>
   </section>
 
+  <section id="plano-detalhe" aria-label="O teu plano personalizado">
+    <div class="wrap">
+      <div class="plan-hero">
+        <p style="margin:0;opacity:.9;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Travessia Apoio à Legalização</p>
+        <h2 id="planTitle">O teu plano</h2>
+        <p id="planIntro" style="max-width:760px;margin:0"></p>
+      </div>
+      <div class="plan-grid">
+        <div class="plan-card">
+          <h3>O que está incluído para ti</h3>
+          <div id="planIncluded"></div>
+          <h3 style="margin-top:24px">Pelo que nos contaste</h3>
+          <div id="planFilter"></div>
+          <h3 style="margin-top:24px">Documentos que vamos preparar contigo</h3>
+          <div id="planDocs"></div>
+        </div>
+        <div class="plan-card">
+          <h3>Valores — só parcelado, sem surpresas</h3>
+          <div class="plan-price" id="planToday"></div>
+          <div id="planValues"></div>
+          <div class="pkg-time" id="planTime" style="background:color-mix(in srgb,var(--mustard) 14%,transparent);border-radius:12px;padding:12px;margin:16px 0"></div>
+          <p class="small-note">Preços com IVA incluído. Honorários dos nossos advogados e taxas oficiais, quando existirem, são apresentados antes — nunca escondidos. O tempo é aproximado e depende da entidade competente; não prometemos aprovação nem agendamento.</p>
+          <div class="plan-actions" id="planActions"></div>
+          <p class="small-note" style="margin-top:14px">Depois de pagares na Stripe, volta à página da triagem e toca em “Já paguei” para preencheres as fichas e enviares os documentos. A nossa equipa confirma o pagamento recebido.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="triagem">
     <div class="wrap">
       <div class="sec-head">
@@ -648,6 +705,28 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
           <p class="small-note">Exemplos ilustrativos. Cada e-mail usa o teu nome, o código do teu processo e o estado atualizado pela equipa.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+
+  <section id="pacotes-detalhe">
+    <div class="wrap">
+      <div class="sec-head"><h2>O que cada pacote inclui</h2><p>Se já disseste no chat o que queres tratar, não precisas escolher outra vez cá em baixo: o chat mostra o teu pacote, pergunta o que já tens (NIF, NISS, utente, banco e morada), inclui automaticamente o que disseres que precisas tirar e apresenta o total com botão de pagamento. Esta secção fica para quem salta o chat ou quer ler com calma.</p></div>
+      <div class="package-details"><article class="package-detail" id="pacote-primeira"><h3>Legalização / autorização de residência</h3><p>Percebemos a via aplicável, montamos checklist personalizada, conferimos documentos e formulários, preparamos o dossiê para validação da equipa jurídica e acompanhamos pedido, agendamento pelos canais oficiais e prazos.</p><p><strong>Valores:</strong> Hoje 118 € (79 € entrada + 39 € 1.ª mensalidade), depois 39 €/mês até 4 mensalidades no total, máximo 235 €, IVA incluído. Extras que disseres no chat que precisas tirar são somados automaticamente.</p><p><strong>Tempo aproximado: a lei dá à AIMA 90 dias úteis para decidir após a entrada do pedido completo, prorrogáveis por 30 em circunstâncias excecionais. O tempo até conseguir submeter/agendar varia e não é garantido.</strong></p><p class="small-note">Fonte do prazo: <a href="https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445" target="_blank" rel="noopener">fonte oficial / lei</a>. Tempo aproximado, sem garantia — depende da entidade.</p><div class="pkg-actions"><a class="btn btn-primary btn-sm" href="https://buy.stripe.com/28EfZi0HDatBgMMbOKbo400" target="_blank" rel="noopener">Pagar Só Legalização — 118 € hoje</a><a class="btn btn-ghost btn-sm" href="#triagem">Fazer triagem no chat</a></div></article>
+<article class="package-detail" id="pacote-renovacao"><h3>Renovação de residência</h3><p>Conferimos validade e documentos, preparamos formulários e checklist, controlamos prazos para não ficares irregular, preparamos o dossiê para validação jurídica e acompanhamos a renovação pelos canais oficiais até à decisão.</p><p><strong>Valores:</strong> Hoje 118 € (79 € entrada + 39 € 1.ª mensalidade), depois 39 €/mês até 4 mensalidades no total, máximo 235 €, IVA incluído. Extras que disseres no chat que precisas tirar são somados automaticamente.</p><p><strong>Tempo aproximado: a lei dá à AIMA 60 dias úteis para decidir a renovação após a entrada do pedido. O pedido deve ser feito entre 90 e 30 dias antes de o título caducar. Prazos reais dependem da AIMA e do canal aplicável, sem garantia.</strong></p><p class="small-note">Fonte do prazo: <a href="https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445" target="_blank" rel="noopener">fonte oficial / lei</a>. Tempo aproximado, sem garantia — depende da entidade.</p><div class="pkg-actions"><a class="btn btn-primary btn-sm" href="https://buy.stripe.com/28EfZi0HDatBgMMbOKbo400" target="_blank" rel="noopener">Pagar renovação — 118 € hoje</a><a class="btn btn-ghost btn-sm" href="#triagem">Fazer triagem no chat</a></div></article>
+<article class="package-detail" id="pacote-reagrupamento"><h3>Reagrupamento familiar</h3><p>Organizamos documentos do requerente e dos familiares, certidões, apostilas e traduções quando exigidas, checklist por familiar, dossiê para validação jurídica e acompanhamento do pedido e dos prazos.</p><p><strong>Valores:</strong> Hoje 118 € (79 € entrada + 39 € 1.ª mensalidade), depois 39 €/mês até 4 mensalidades no total, máximo 235 €, IVA incluído. Extras que disseres no chat que precisas tirar são somados automaticamente.</p><p><strong>Tempo aproximado: a lei dá à AIMA nove meses para decidir o reagrupamento familiar, com prorrogação possível em casos excecionais previstos na lei. Depende da AIMA/consulado e não é garantido.</strong></p><p class="small-note">Fonte do prazo: <a href="https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445" target="_blank" rel="noopener">fonte oficial / lei</a>. Tempo aproximado, sem garantia — depende da entidade.</p><div class="pkg-actions"><a class="btn btn-primary btn-sm" href="https://buy.stripe.com/28EfZi0HDatBgMMbOKbo400" target="_blank" rel="noopener">Pagar reagrupamento — 118 € hoje</a><a class="btn btn-ghost btn-sm" href="#triagem">Fazer triagem no chat</a></div></article>
+<article class="package-detail" id="pacote-estatuto"><h3>Estatuto de Igualdade (brasileiros)</h3><p>Orientamos o certificado de nacionalidade no consulado, preparamos formulário e cópias, conferimos o conjunto e acompanhamos o envio/entrega à AIMA e o estado do pedido.</p><p><strong>Valores:</strong> Hoje 118 € (79 € entrada + 39 € 1.ª mensalidade), depois 39 €/mês até 4 mensalidades no total, máximo 235 €, IVA incluído. Extras que disseres no chat que precisas tirar são somados automaticamente.</p><p><strong>Tempo aproximado: não há um prazo legal único publicado para todo o percurso; o certificado de nacionalidade tem validade limitada e a decisão depende da AIMA. Sem garantia de prazo.</strong></p><p class="small-note">Fonte do prazo: <a href="https://aima.gov.pt/pt/noticias/asfn" target="_blank" rel="noopener">fonte oficial / lei</a>. Tempo aproximado, sem garantia — depende da entidade.</p><div class="pkg-actions"><a class="btn btn-primary btn-sm" href="https://buy.stripe.com/28EfZi0HDatBgMMbOKbo400" target="_blank" rel="noopener">Pagar Estatuto — 118 € hoje</a><a class="btn btn-ghost btn-sm" href="#triagem">Fazer triagem no chat</a></div></article>
+<article class="package-detail" id="pacote-nacionalidade"><h3>Nacionalidade portuguesa</h3><p>Avaliamos a via aplicável, organizamos prova de residência, língua e documentos, conferimos certidões/apostilas/traduções e acompanhamos a preparação do pedido.</p><p><strong>Valores:</strong> Hoje 118 € (79 € entrada + 39 € 1.ª mensalidade), depois 39 €/mês até 4 mensalidades no total, máximo 235 €, IVA incluído. Extras que disseres no chat que precisas tirar são somados automaticamente.</p><p><strong>Tempo aproximado: depende da via e da entidade competente (IRN, não AIMA); não prometemos prazo fixo.</strong></p><p class="small-note">Fonte do prazo: <a href="https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445" target="_blank" rel="noopener">fonte oficial / lei</a>. Tempo aproximado, sem garantia — depende da entidade.</p><div class="pkg-actions"><a class="btn btn-primary btn-sm" href="https://buy.stripe.com/28EfZi0HDatBgMMbOKbo400" target="_blank" rel="noopener">Pagar nacionalidade — 118 € hoje</a><a class="btn btn-ghost btn-sm" href="#triagem">Fazer triagem no chat</a></div></article>
+<article class="package-detail" id="pacote-nif"><h3>NIF</h3><p>Tratamos da emissão do número de identificação fiscal contigo e parceiros especializados, conferindo identificação, morada e representante fiscal quando aplicável.</p><p><strong>Valores:</strong> Pagamento único do extra, IVA incluído. Se for junto com legalização/renovação, o chat soma tudo e mostra os botões certos.</p><p><strong>Tempo aproximado: depende da entidade e de os documentos estarem completos; sem prazo oficial único garantido.</strong></p><p class="small-note">Tempo aproximado, sem garantia — depende da entidade.</p><div class="pkg-actions"><a class="btn btn-primary btn-sm" href="https://buy.stripe.com/aFa3cw1LH6dldAA2eabo402" target="_blank" rel="noopener">Pagar extra NIF — 59 €</a><a class="btn btn-ghost btn-sm" href="#triagem">Fazer triagem no chat</a></div></article>
+<article class="package-detail" id="pacote-niss"><h3>NISS</h3><p>Tratamos da emissão do número da Segurança Social, conferindo identificação, NIF, morada e vínculo/atividade quando aplicável.</p><p><strong>Valores:</strong> Pagamento único do extra, IVA incluído. Se for junto com legalização/renovação, o chat soma tudo e mostra os botões certos.</p><p><strong>Tempo aproximado: depende da Segurança Social e dos documentos completos; sem prazo oficial único garantido.</strong></p><p class="small-note">Tempo aproximado, sem garantia — depende da entidade.</p><div class="pkg-actions"><a class="btn btn-primary btn-sm" href="https://buy.stripe.com/00w8wQaid45deEE9GCbo403" target="_blank" rel="noopener">Pagar extra NISS — 49 €</a><a class="btn btn-ghost btn-sm" href="#triagem">Fazer triagem no chat</a></div></article>
+<article class="package-detail" id="pacote-utente-saude"><h3>Número de utente e centro de saúde</h3><p>Tratamos do número de utente e da inscrição no centro de saúde da tua área, conferindo identificação e morada.</p><p><strong>Valores:</strong> Pagamento único do extra, IVA incluído. Se for junto com legalização/renovação, o chat soma tudo e mostra os botões certos.</p><p><strong>Tempo aproximado: depende do centro de saúde/entidade e dos documentos; sem prazo oficial único garantido.</strong></p><p class="small-note">Tempo aproximado, sem garantia — depende da entidade.</p><div class="pkg-actions"><a class="btn btn-primary btn-sm" href="https://buy.stripe.com/aFaFZi8a545dfII5qmbo404" target="_blank" rel="noopener">Pagar extra utente — 49 €</a><a class="btn btn-ghost btn-sm" href="#triagem">Fazer triagem no chat</a></div></article>
+<article class="package-detail" id="pacote-conta-bancaria"><h3>Conta bancária</h3><p>Acompanhamos a abertura de conta do primeiro documento à conta ativa, conferindo identificação, NIF, morada e rendimentos quando pedidos pelo banco.</p><p><strong>Valores:</strong> Pagamento único do extra, IVA incluído. Se for junto com legalização/renovação, o chat soma tudo e mostra os botões certos.</p><p><strong>Tempo aproximado: depende do banco e da análise dos documentos; sem prazo garantido.</strong></p><p class="small-note">Tempo aproximado, sem garantia — depende da entidade.</p><div class="pkg-actions"><a class="btn btn-primary btn-sm" href="https://buy.stripe.com/aFa4gA4XT6dldAA4mibo405" target="_blank" rel="noopener">Pagar extra conta bancária — 39 €</a><a class="btn btn-ghost btn-sm" href="#triagem">Fazer triagem no chat</a></div></article>
+<article class="package-detail" id="pacote-morada"><h3>Morada e comprovativo de morada</h3><p>Tratamos do comprovativo de morada e da orientação sobre morada fiscal conforme o teu caso.</p><p><strong>Valores:</strong> Pagamento único do extra, IVA incluído. Se for junto com legalização/renovação, o chat soma tudo e mostra os botões certos.</p><p><strong>Tempo aproximado: depende da junta/entidade e dos documentos disponíveis; sem prazo oficial único garantido.</strong></p><p class="small-note">Tempo aproximado, sem garantia — depende da entidade.</p><div class="pkg-actions"><a class="btn btn-primary btn-sm" href="https://buy.stripe.com/7sY8wQ61X45d8ggdWSbo406" target="_blank" rel="noopener">Pagar extra morada — 39 €</a><a class="btn btn-ghost btn-sm" href="#triagem">Fazer triagem no chat</a></div></article>
+<article class="package-detail" id="pacote-equivalencia"><h3>Equivalência de habilitações</h3><p>Organizamos diplomas, históricos, apostilas e traduções e preparamos o pedido de equivalência em Portugal.</p><p><strong>Valores:</strong> Hoje 118 € (79 € entrada + 39 € 1.ª mensalidade), depois 39 €/mês até 4 mensalidades no total, máximo 235 €, IVA incluído. Extras que disseres no chat que precisas tirar são somados automaticamente.</p><p><strong>Tempo aproximado: depende da escola/entidade, apostilas e traduções; sem prazo fixo garantido.</strong></p><p class="small-note">Tempo aproximado, sem garantia — depende da entidade.</p><div class="pkg-actions"><a class="btn btn-primary btn-sm" href="https://buy.stripe.com/28EfZi0HDatBgMMbOKbo400" target="_blank" rel="noopener">Pagar equivalência — 118 € hoje</a><a class="btn btn-ghost btn-sm" href="#triagem">Fazer triagem no chat</a></div></article>
+<article class="package-detail" id="pacote-trabalhar-estudar"><h3>Documentos para trabalhar e estudar</h3><p>Montamos a instalação na ordem certa: NIF, NISS, número de utente, conta bancária e documentos para emprego ou matrícula, conforme o que disseres no chat que já tens ou precisas tirar.</p><p><strong>Valores:</strong> Hoje 218 € (179 € entrada + 39 € 1.ª mensalidade), depois 39 €/mês até 4 mensalidades no total, máximo 335 €, IVA incluído.</p><p><strong>Tempo aproximado: depende de cada entidade; tratamos em paralelo sempre que possível, sem garantia de prazo único.</strong></p><p class="small-note">Tempo aproximado, sem garantia — depende da entidade.</p><div class="pkg-actions"><a class="btn btn-primary btn-sm" href="https://buy.stripe.com/fZu00k1LH8ltfIIaKGbo401" target="_blank" rel="noopener">Pagar Pacote Chegada — 218 € hoje</a><a class="btn btn-ghost btn-sm" href="#triagem">Fazer triagem no chat</a></div></article>
+<article class="package-detail" id="pacote-outro"><h3>Outro objetivo</h3><p>Percebemos o teu caso na triagem, montamos checklist, conferimos documentos e preparamos o dossiê para a equipa confirmar a via e o serviço certo.</p><p><strong>Valores:</strong> Hoje 118 € (79 € entrada + 39 € 1.ª mensalidade), depois 39 €/mês até 4 mensalidades no total, máximo 235 €, IVA incluído. Extras que disseres no chat que precisas tirar são somados automaticamente.</p><p><strong>Tempo aproximado: depende da entidade competente e da via confirmada pela equipa; sem garantia de prazo.</strong></p><p class="small-note">Tempo aproximado, sem garantia — depende da entidade.</p><div class="pkg-actions"><a class="btn btn-primary btn-sm" href="https://buy.stripe.com/28EfZi0HDatBgMMbOKbo400" target="_blank" rel="noopener">Pagar acompanhamento — 118 € hoje</a><a class="btn btn-ghost btn-sm" href="#triagem">Fazer triagem no chat</a></div></article>
+</div>
+      <p class="small-note">Honorários dos nossos advogados, taxas oficiais, traduções, apostilas e certidões são à parte e apresentados antes. As decisões finais e os prazos são das entidades competentes.</p>
     </div>
   </section>
 
@@ -1103,6 +1182,44 @@ function breakdownHTML(base,monthly,maxM){
     "<div><span>Total máximo (4 mensalidades no total)</span><b>"+maxTotal()+",00&nbsp;€</b></div>";
   return rows;
 }
+
+var PACKAGE_INFO={
+ primeira:{desc:"Percebemos a via aplicável, montamos checklist personalizada, conferimos documentos e formulários, preparamos o dossiê para validação da equipa jurídica e acompanhamos pedido, agendamento pelos canais oficiais e prazos.",time:"Tempo aproximado: a lei dá à AIMA 90 dias úteis para decidir após a entrada do pedido completo, prorrogáveis por 30 em circunstâncias excecionais. O tempo até submeter/agendar varia.",src:"https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445"},
+ renovacao:{desc:"Conferimos validade e documentos, preparamos formulários e checklist, controlamos prazos para não ficares irregular, preparamos o dossiê para validação jurídica e acompanhamos a renovação pelos canais oficiais até à decisão.",time:"Tempo aproximado: a lei dá à AIMA 60 dias úteis para decidir a renovação após a entrada do pedido; o pedido deve ser feito entre 90 e 30 dias antes de o título caducar.",src:"https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445"},
+ reagrupamento:{desc:"Organizamos documentos do requerente e dos familiares, certidões, apostilas e traduções quando exigidas, checklist por familiar, dossiê para validação jurídica e acompanhamento do pedido e dos prazos.",time:"Tempo aproximado: a lei dá à AIMA nove meses para decidir o reagrupamento familiar, com prorrogação possível em casos excecionais previstos na lei.",src:"https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445"},
+ estatuto:{desc:"Orientamos o certificado de nacionalidade no consulado, preparamos formulário e cópias, conferimos o conjunto e acompanhamos o envio/entrega à AIMA e o estado do pedido.",time:"Tempo aproximado: não há prazo legal único publicado para todo o percurso; depende do consulado e da AIMA.",src:"https://aima.gov.pt/pt/noticias/asfn"},
+ nacionalidade:{desc:"Avaliamos a via aplicável, organizamos prova de residência, língua e documentos, conferimos certidões/apostilas/traduções e acompanhamos a preparação do pedido.",time:"Tempo aproximado: depende da via e da entidade competente (IRN, não AIMA); sem prazo fixo prometido.",src:"https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445"},
+ nif:{desc:"Tratamos da emissão do teu NIF contigo e parceiros especializados, conferindo identificação, morada e representante fiscal quando aplicável.",time:"Tempo aproximado: depende da entidade e de os documentos estarem completos.",src:""},
+ niss:{desc:"Tratamos da emissão do teu NISS, conferindo identificação, NIF, morada e vínculo/atividade quando aplicável.",time:"Tempo aproximado: depende da Segurança Social e dos documentos completos.",src:""},
+ "utente-saude":{desc:"Tratamos do número de utente e da inscrição no centro de saúde da tua área, conferindo identificação e morada.",time:"Tempo aproximado: depende do centro de saúde/entidade e dos documentos.",src:""},
+ "conta-bancaria":{desc:"Acompanhamos a abertura de conta do primeiro documento à conta ativa, conferindo identificação, NIF, morada e rendimentos quando pedidos pelo banco.",time:"Tempo aproximado: depende do banco e da análise dos documentos.",src:""},
+ morada:{desc:"Tratamos do comprovativo de morada e da orientação sobre morada fiscal conforme o teu caso.",time:"Tempo aproximado: depende da junta/entidade e dos documentos disponíveis.",src:""},
+ equivalencia:{desc:"Organizamos diplomas, históricos, apostilas e traduções e preparamos o pedido de equivalência em Portugal.",time:"Tempo aproximado: depende da escola/entidade, apostilas e traduções.",src:""},
+ "trabalhar-estudar":{desc:"Montamos a instalação na ordem certa — NIF, NISS, utente, banco e documentos para emprego ou matrícula — conforme o que disseste que já tens ou precisas tirar.",time:"Tempo aproximado: depende de cada entidade; tratamos em paralelo sempre que possível.",src:""},
+ outro:{desc:"Percebemos o teu caso, montamos checklist, conferimos documentos e preparamos o dossiê para a equipa confirmar a via e o serviço certo.",time:"Tempo aproximado: depende da entidade competente e da via confirmada pela equipa.",src:""}
+};
+var triageFinished=false,chatPackageEl=null;
+function escHtml(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function renderChatPackage(){
+ if(!triageFinished||!answers.objetivo)return;
+ if(!chatPackageEl||!chatPackageEl.isConnected){chatPackageEl=document.createElement("div");chatPackageEl.className="msg bot chat-package-wrap";chatBody.appendChild(chatPackageEl);}
+ var info=PACKAGE_INFO[answers.objetivo]||PACKAGE_INFO.outro;
+ var inc=selectedExtraList(),fora=excludedExtraList(),sep=separateExtras();
+ var incHtml=inc.length?inc.map(function(x){return "<li>✓ <strong>"+escHtml(x.t)+"</strong> — "+((isPacote()&&x.pack)?"incluído no Pacote Chegada Completo (poupança de 96 €)":"+"+x.price+" €, pagamento separado na Stripe")+"</li>";}).join(""):"<li>Nenhum extra incluído — disseste que já tens ou não queres.</li>";
+ var foraHtml=fora.length?fora.map(function(x){return escHtml(x.t);}).join(", "):"nada";
+ var sepBtns=sep.map(function(x){return '<a class="btn btn-teal btn-sm" href="'+x.url+'" target="_blank" rel="noopener">Pagar extra '+escHtml(x.t)+' — '+x.price+' €</a>';}).join("");
+ chatPackageEl.innerHTML='<div class="chat-package"><h4>O teu pacote: '+escHtml(GOAL_LABEL[answers.objetivo])+'</h4>'+
+ '<p>'+escHtml(info.desc)+'</p>'+ '<div class="pkg-filter"><h5>Pelo que nos contaste — o teu caso filtrado</h5><ul>'+filterLines().map(function(l){return '<li>'+escHtml(l)+'</li>';}).join('')+'</ul><p>'+escHtml(urgencyNote())+'</p></div>'+ '<p><strong>Já incluído pelo que disseste no chat:</strong></p><ul>'+incHtml+'</ul>'+ '<div class="pkg-filter"><h5>Documentos que vamos preparar contigo (prévia)</h5><ul>'+tailoredDocs().slice(0,8).map(function(d){return '<li>'+escHtml(d)+'</li>';}).join('')+'</ul><p class="pkg-note">Lista orientativa da triagem; a lista oficial é confirmada pela equipa jurídica antes da submissão.</p></div>'+
+ '<p class="pkg-note">Ficou de fora (não cobrado): '+foraHtml+'. Se ajustares as caixinhas cá em baixo, este cartão atualiza sozinho.</p>'+
+ '<div class="pkg-price"><span>Hoje, no total</span><br><b>'+todayTotal()+' €</b> <span>IVA incluído</span><br>'+
+ '<span>Botão principal: '+(isPacote()?"Pacote Chegada Completo":"Só Legalização")+' — '+mainToday()+' € hoje ('+mainEntry()+' € entrada + 39 € 1.ª mensalidade)'+(separateSum()?' · extras separados: '+separateSum()+' €':'')+'</span><br>'+
+ '<span>Depois: 39 €/mês até 4 mensalidades no total · <strong>total máximo '+maxTotal()+' €</strong></span></div>'+
+ '<div class="pkg-time"><strong>'+escHtml(info.time)+'</strong> Sem garantia — depende da entidade competente.'+(info.src?' <a href="'+info.src+'" target="_blank" rel="noopener">Fonte oficial / lei</a>':'')+'</div>'+
+ '<p class="pkg-note">Não precisas descer e escolher o serviço outra vez: já está tudo aqui. Honorários dos nossos advogados e taxas oficiais são à parte, apresentados antes.</p>'+
+ '<div class="pkg-actions"><a class="btn btn-ghost btn-sm" href="'+planUrl()+'" target="_blank" rel="noopener">Ver o meu plano completo</a>'+
+ '<a class="btn btn-primary btn-sm" href="'+(isPacote()?STRIPE_MAIN.pacote:STRIPE_MAIN.solo)+'" target="_blank" rel="noopener">Pagar '+(isPacote()?"Pacote Chegada Completo":"Só Legalização")+' na Stripe — '+mainToday()+' € hoje</a>'+sepBtns+'</div></div>';
+ scrollChat();
+}
 function updateComboUI(){
   document.querySelectorAll(".extra-btn").forEach(function(lab){
     var on=!!selectedExtras[lab.getAttribute("data-extra")];
@@ -1139,6 +1256,7 @@ function updateComboUI(){
   var pb=document.getElementById("payBreakdown");if(pb)pb.innerHTML=breakdownHTML(79,39,4);
   var fs=document.getElementById("finalSummary");
   if(fs)fs.innerHTML="<div><span><strong>"+comboLabel()+"</strong></span><span></span></div>"+breakdownHTML(payBase,monthlyAmount,monthlyMax);
+ renderChatPackage();
 }
 function applyPacote(){
   if(paid)return;
@@ -1188,30 +1306,134 @@ function setStage(stage,pct){
 }
 
 var STEPS=[
- {key:"nome",q:function(){return "Olá! Sou a assistente virtual da Travessia Apoio à Legalização — uma IA, não uma pessoa. Faço a tua triagem e organizo os documentos; a validação jurídica é dos nossos advogados.\n\nComo te chamas?";},type:"text",ph:"O teu nome"},
- {key:"nacionalidade",q:function(a){return "Prazer, "+a.nome.split(" ")[0]+"! Qual é a tua nacionalidade?";},
+ {key:"nome",q:function(){return "Olá, seja bem-vindo/a à Travessia 💚 Sou a assistente virtual da Travessia Apoio à Legalização — uma IA, não uma pessoa, mas vou conversar contigo com calma, como quem está aqui para te ajudar a organizar tudo.\n\nVou fazer-te algumas perguntas, uma de cada vez, e explicar por que cada uma importa. Assim filtramos bem o teu caso e, no fim, mostro-te o teu plano já montado, com o que está incluído e os valores parcelados — sem teres de escolher tudo outra vez cá em baixo. A validação jurídica final é sempre dos nossos advogados.\n\nPara começar, como te chamas?";},type:"text",ph:"O teu nome"},
+ {key:"nacionalidade",q:function(a){return "Prazer, "+a.nome.split(" ")[0]+"! Obrigado por confiares em nós.\n\nQual é a tua nacionalidade? Pergunto porque a origem pode abrir vias específicas — por exemplo, CPLP ou o Estatuto de Igualdade para brasileiros — e muda os documentos pedidos.";},
   chips:["Brasil","Angola","Cabo Verde","Moçambique","Guiné-Bissau","Índia","Nepal","Bangladesh","Ucrânia","Venezuela"].map(function(n){return{label:n,value:n};}).concat([{label:"Outra…",value:"__outra"}])},
- {key:"onde",q:function(){return "Onde estás agora?";},
+ {key:"onde",q:function(){return "E onde estás agora? Isto ajuda-me a perceber se o pedido começa em Portugal, no consulado ou ainda na preparação da viagem.";},
   chips:[{label:"Já estou em Portugal",value:"Portugal"},{label:"Ainda no meu país",value:"País de origem"},{label:"Noutro país",value:"Outro país"}]},
- {key:"situacao",q:function(){return "E qual é a tua situação atual de documentos?";},
+ {key:"situacao",q:function(){return "Como está a tua situação de documentos neste momento? Sem julgamentos — é só para escolhermos o caminho certo e não te pedirmos papéis desnecessários.";},
   chips:[{label:"Tenho título de residência",value:"Título de residência"},{label:"Tenho visto",value:"Visto"},{label:"Pedido em curso",value:"Pedido em curso"},{label:"Estou sem título",value:"Sem título"},{label:"Não sei bem",value:"Não sabe"}]},
- {key:"objetivo",q:function(){return "O que queres tratar connosco?";},
+ {key:"objetivo",q:function(){return "Agora a pergunta principal: o que queres tratar connosco? Escolhe o que mais se aproxima — a partir daí eu filtro as perguntas só para o teu caso.";},
   chips:Object.keys(GOAL_LABEL).map(function(k){return{label:GOAL_LABEL[k],value:k};})},
- {key:"prazo",q:function(){return "Há algum prazo a apertar? Por exemplo, título ou visto a vencer.";},
+
+ {key:"f_caduca",when:function(a){return a.objetivo==="renovacao";},q:function(){return "Vamos filtrar bem a tua renovação, para não haver surpresas com prazos. Quando caduca o teu título de residência? Isto importa porque a renovação deve ser pedida entre 90 e 30 dias antes de caducar — se já estiver em cima, tratamos como urgente.";},chips:[{label:"Já caducou",value:"Título já caducado"},{label:"Menos de 30 dias",value:"Título caduca em menos de 30 dias"},{label:"1 a 3 meses",value:"Título caduca em 1 a 3 meses"},{label:"Mais de 3 meses",value:"Título caduca em mais de 3 meses"},{label:"Não sei a data",value:"Não sabe a data de caducidade"}]},
+ {key:"f_agendamento",when:function(a){return a.objetivo==="renovacao";},q:function(){return "Já tens agendamento ou já tentaste marcar? Pergunto para não duplicarmos pedidos e para sabermos se o próximo passo é preparar documentos ou insistir no canal oficial certo.";},chips:[{label:"Já tenho agendamento",value:"Já tem agendamento"},{label:"Tentei, sem vaga",value:"Tentou agendar, sem vaga"},{label:"Ainda não tentei",value:"Ainda não tentou agendar"},{label:"Pedido já submetido",value:"Renovação já submetida"}]},
+ {key:"f_mudancas",when:function(a){return a.objetivo==="renovacao";},q:function(){return "Desde o último título, mudou alguma coisa importante — morada, emprego, estado civil ou agregado familiar? Estas mudanças têm de entrar na renovação para os dados ficarem certos.";},chips:[{label:"Mudei de morada",value:"Mudou de morada"},{label:"Mudei de emprego",value:"Mudou de emprego"},{label:"Estado civil / família",value:"Mudou estado civil ou agregado"},{label:"Nada mudou",value:"Sem mudanças relevantes"},{label:"Várias coisas",value:"Várias mudanças"}]},
+ {key:"f_base",when:function(a){return a.objetivo==="renovacao"||a.objetivo==="primeira";},q:function(){return "Qual é a base do teu caso: trabalho, estudo, família ou outra? É isto que define a via, os formulários e os comprovativos principais.";},chips:[{label:"Trabalho",value:"Base: trabalho"},{label:"Estudo",value:"Base: estudo"},{label:"Família",value:"Base: família"},{label:"Procura de trabalho",value:"Base: procura de trabalho"},{label:"Outra / não sei",value:"Base por confirmar"}]},
+ {key:"f_entrada",when:function(a){return a.objetivo==="primeira";},q:function(){return "Como entraste ou vais entrar em Portugal? O tipo de entrada muda completamente a via de legalização, por isso quero perceber bem antes de te mostrar o plano.";},chips:[{label:"Visto de residência",value:"Entrada com visto de residência"},{label:"Visto de procura de trabalho",value:"Visto de procura de trabalho"},{label:"Turista / sem visto",value:"Entrada como turista ou sem visto"},{label:"CPLP",value:"Via CPLP"},{label:"Ainda não entrei",value:"Ainda fora de Portugal"}]},
+ {key:"f_tempo_pt",when:function(a){return a.objetivo==="primeira";},q:function(){return "Há quanto tempo estás em Portugal? O tempo cá pode contar para a via, para provas de permanência e para a urgência do pedido.";},chips:[{label:"Menos de 3 meses",value:"Em Portugal há menos de 3 meses"},{label:"3 a 12 meses",value:"Em Portugal há 3 a 12 meses"},{label:"Mais de 1 ano",value:"Em Portugal há mais de 1 ano"},{label:"Ainda estou fora",value:"Ainda fora de Portugal"}]},
+ {key:"f_atividade",when:function(a){return a.objetivo==="primeira";},q:function(){return "E neste momento, estás a trabalhar, a estudar ou à procura? Sem problema se ainda não tiveres contrato — só precisamos saber que comprovativos existem e quais temos de construir contigo.";},chips:[{label:"Trabalho com contrato",value:"Trabalha com contrato"},{label:"Trabalho sem contrato",value:"Trabalha sem contrato"},{label:"Estudo / matrícula",value:"Estuda ou tem matrícula"},{label:"À procura",value:"À procura de trabalho"},{label:"Atividade própria",value:"Atividade independente"}]},
+ {key:"f_submetido",when:function(a){return a.objetivo==="primeira"||a.objetivo==="outro";},q:function(){return "Já submeteste algum pedido ou recebeste alguma resposta/recusa? Se já houver processo, partimos dele em vez de começar do zero.";},chips:[{label:"Nada submetido",value:"Nada submetido"},{label:"Pedido em curso",value:"Pedido em curso"},{label:"Já foi recusado",value:"Pedido anterior recusado"},{label:"Não sei o estado",value:"Estado do pedido desconhecido"}]},
+ {key:"f_quem_vem",when:function(a){return a.objetivo==="reagrupamento";},q:function(){return "Quem queres trazer ou regularizar contigo? O reagrupamento muda muito conforme seja cônjuge, filhos ou pais — documentos, certidões e prazos são diferentes.";},chips:[{label:"Cônjuge / companheiro/a",value:"Reagrupar cônjuge/companheiro"},{label:"Filhos",value:"Reagrupar filhos"},{label:"Cônjuge e filhos",value:"Reagrupar cônjuge e filhos"},{label:"Pais / ascendentes",value:"Reagrupar pais/ascendentes"}]},
+ {key:"f_onde_familia",when:function(a){return a.objetivo==="reagrupamento";},q:function(){return "Onde estão os teus familiares agora? Se estiverem fora, entra consulado/visto; se já estiverem em Portugal, o caminho e os documentos mudam.";},chips:[{label:"No país de origem",value:"Familiares no país de origem"},{label:"Noutro país",value:"Familiares noutro país"},{label:"Já em Portugal",value:"Familiares já em Portugal"},{label:"Parte cá, parte fora",value:"Familiares divididos"}]},
+ {key:"f_rendimentos",when:function(a){return a.objetivo==="reagrupamento";},q:function(){return "Tens rendimentos estáveis em Portugal para mostrar meios de subsistência? É um dos pontos que mais pesa no reagrupamento, por isso tratamos disso com cuidado desde o início.";},chips:[{label:"Sim, estáveis",value:"Rendimentos estáveis"},{label:"Sim, mas baixos/irregulares",value:"Rendimentos baixos ou irregulares"},{label:"Ainda não",value:"Sem rendimentos estáveis ainda"},{label:"Não sei o que conta",value:"Precisa orientação sobre rendimentos"}]},
+ {key:"f_alojamento",when:function(a){return a.objetivo==="reagrupamento";},q:function(){return "E alojamento adequado: tens contrato de arrendamento ou casa onde a família possa viver? A morada tem de estar bem documentada neste processo.";},chips:[{label:"Contrato em meu nome",value:"Contrato de arrendamento próprio"},{label:"Casa de família/amigos",value:"Alojamento em casa de família/amigos"},{label:"Quarto / partilhado",value:"Quarto ou casa partilhada"},{label:"Ainda vou tratar",value:"Alojamento por tratar"}]},
+ {key:"f_brasileiro",when:function(a){return a.objetivo==="estatuto";},q:function(){return "O Estatuto de Igualdade é para cidadãos brasileiros com título de residência válido. Confirmas que és brasileiro/a? Quero garantir que este é mesmo o caminho certo para ti.";},chips:[{label:"Sim, brasileiro/a",value:"Brasileiro/a confirmado"},{label:"Não sou brasileiro/a",value:"Não é brasileiro/a — rever via"}]},
+ {key:"f_titulo_valido",when:function(a){return a.objetivo==="estatuto";},q:function(){return "O teu título de residência está válido? Para o Estatuto, ele tem de estar válido quando o pedido entra na AIMA.";},chips:[{label:"Sim, válido",value:"Título de residência válido"},{label:"A caducar em breve",value:"Título a caducar em breve"},{label:"Já caducou / não tenho",value:"Sem título válido"}]},
+ {key:"f_direitos",when:function(a){return a.objetivo==="estatuto";},q:function(){return "Queres só direitos civis ou também direitos políticos? Muita gente escolhe só os civis; os políticos têm requisitos extra e suspendem o voto no Brasil enquanto forem exercidos cá.";},chips:[{label:"Só direitos civis",value:"Estatuto: só direitos civis"},{label:"Civis e políticos",value:"Estatuto: civis e políticos"},{label:"Não sei, explica-me",value:"Precisa explicação civis vs políticos"}]},
+ {key:"f_quitacao",when:function(a){return a.objetivo==="estatuto";},q:function(){return "Para o certificado de nacionalidade no consulado, costuma ser pedida a certidão de quitação eleitoral. Já tens ou consegues emitir no e-Título/TSE? Se não, orientamos-te passo a passo.";},chips:[{label:"Já tenho",value:"Quitação eleitoral já tem"},{label:"Consigo emitir",value:"Quitação eleitoral por emitir"},{label:"Não sei como",value:"Precisa ajuda com quitação eleitoral"}]},
+ {key:"f_via_nac",when:function(a){return a.objetivo==="nacionalidade";},q:function(){return "Por que via pensas pedir a nacionalidade: tempo de residência, casamento, descendência ou outra? Cada via tem prova e prazos próprios.";},chips:[{label:"Tempo de residência",value:"Nacionalidade por tempo de residência"},{label:"Casamento / união",value:"Nacionalidade por casamento/união"},{label:"Filho/a ou descendente",value:"Nacionalidade por descendência"},{label:"Não sei a via",value:"Via de nacionalidade por confirmar"}]},
+ {key:"f_anos_legal",when:function(a){return a.objetivo==="nacionalidade";},q:function(){return "Há quanto tempo resides legalmente em Portugal? Este tempo é decisivo em várias vias de nacionalidade.";},chips:[{label:"Menos de 5 anos",value:"Residência legal há menos de 5 anos"},{label:"5 anos ou mais",value:"Residência legal há 5 anos ou mais"},{label:"Com interrupções",value:"Residência legal com interrupções"},{label:"Não sei contar",value:"Precisa contar tempo legal"}]},
+ {key:"f_lingua",when:function(a){return a.objetivo==="nacionalidade";},q:function(){return "Tens prova de língua portuguesa, como certificado ou escolaridade? Se não tiveres, vemos contigo a melhor forma de a obter.";},chips:[{label:"Tenho certificado",value:"Prova de língua já tem"},{label:"Falo, sem certificado",value:"Fala português sem certificado"},{label:"Ainda não",value:"Sem prova de língua ainda"}]},
+ {key:"f_morada_fiscal",when:function(a){return ["nif","niss","utente-saude","conta-bancaria","morada"].indexOf(a.objetivo)>-1;},q:function(){return "Tens morada em Portugal que consigas comprovar — contrato, atestado da junta ou fatura em teu nome? A morada é a base de quase todos estes registos.";},chips:[{label:"Sim, tenho comprovativo",value:"Comprovativo de morada disponível"},{label:"Moro cá, sem papel",value:"Mora em Portugal sem comprovativo"},{label:"Morada no país de origem",value:"Morada fora de Portugal"},{label:"Ainda vou arranjar",value:"Morada por arranjar"}]},
+ {key:"f_para_que",when:function(a){return a.objetivo==="nif";},q:function(){return "Para que precisas do NIF principalmente? Assim tratamos também do passo seguinte na ordem certa, sem voltas.";},chips:[{label:"Trabalhar",value:"NIF para trabalhar"},{label:"Conta bancária",value:"NIF para conta bancária"},{label:"Residência / AIMA",value:"NIF para residência"},{label:"Negócio / atividade",value:"NIF para atividade/negócio"}]},
+ {key:"f_representante",when:function(a){return a.objetivo==="nif";},q:function(){return "Já resides em Portugal ou ainda estás fora? Quem não reside cá pode precisar de representante fiscal para o NIF — queremos evitar que o pedido fique parado.";},chips:[{label:"Já resido em Portugal",value:"Reside em Portugal"},{label:"Ainda estou fora",value:"Ainda fora de Portugal"},{label:"Não sei se preciso",value:"Representante fiscal por confirmar"}]},
+ {key:"f_vinculo",when:function(a){return a.objetivo==="niss";},q:function(){return "Já tens contrato, promessa de trabalho ou atividade própria? O NISS liga-se ao vínculo com a Segurança Social, por isso este detalhe acelera tudo.";},chips:[{label:"Contrato de trabalho",value:"Tem contrato de trabalho"},{label:"Promessa / proposta",value:"Tem promessa de trabalho"},{label:"Atividade independente",value:"Atividade independente"},{label:"Ainda à procura",value:"Ainda sem vínculo"}]},
+ {key:"f_empregador",when:function(a){return a.objetivo==="niss";},q:function(){return "Foi um empregador que te pediu o NISS ou estás a tratar por iniciativa própria? Se houver prazo da empresa, damos prioridade.";},chips:[{label:"Empregador pediu",value:"NISS pedido pelo empregador"},{label:"Iniciativa própria",value:"NISS por iniciativa própria"},{label:"Para começar a trabalhar",value:"NISS para começar a trabalhar"}]},
+ {key:"f_centro_saude",when:function(a){return a.objetivo==="utente-saude";},q:function(){return "Já estás inscrito/a em algum centro de saúde ou já tentaste? E precisas de consulta em breve? Pergunto só para perceber a urgência — não precisas contar detalhes de saúde.";},chips:[{label:"Nunca tratei",value:"Utente nunca tratado"},{label:"Já tentei",value:"Já tentou centro de saúde"},{label:"Preciso em breve",value:"Precisa de utente em breve"},{label:"Sem urgência",value:"Utente sem urgência"}]},
+ {key:"f_rend_banco",when:function(a){return a.objetivo==="conta-bancaria";},q:function(){return "Que rendimentos consegues comprovar ao banco — contrato, recibos, atividade própria ou poupança? Cada banco pede provas diferentes e preparamos-te para isso.";},chips:[{label:"Contrato / recibos",value:"Rendimentos: contrato/recibos"},{label:"Atividade própria",value:"Rendimentos: atividade própria"},{label:"Poupança",value:"Rendimentos: poupança"},{label:"Ainda sem rendimentos",value:"Ainda sem rendimentos comprováveis"}]},
+ {key:"f_habitacao",when:function(a){return a.objetivo==="morada";},q:function(){return "Como é a tua habitação atual? Conforme seja arrendamento, casa de família ou quarto, o comprovativo de morada faz-se de maneira diferente.";},chips:[{label:"Arrendamento em meu nome",value:"Arrendamento em nome próprio"},{label:"Casa de família/amigos",value:"Casa de família/amigos"},{label:"Quarto / partilhado",value:"Quarto ou casa partilhada"},{label:"Ainda sem casa",value:"Ainda sem habitação definida"}]},
+ {key:"f_junta",when:function(a){return a.objetivo==="morada";},q:function(){return "Já tentaste o atestado de residência na junta de freguesia? Se já tentaste e travaram, diz-nos — tratamos do caminho alternativo contigo.";},chips:[{label:"Já tenho atestado",value:"Atestado de residência já tem"},{label:"Tentei, sem sucesso",value:"Junta tentada sem sucesso"},{label:"Ainda não tentei",value:"Junta ainda não tentada"}]},
+ {key:"f_nivel",when:function(a){return a.objetivo==="equivalencia";},q:function(){return "Que habilitações queres ver reconhecidas em Portugal? O nível muda a entidade, os documentos e o tempo de análise.";},chips:[{label:"Ensino médio / 12.º ano",value:"Equivalência: ensino médio"},{label:"Licenciatura / grau superior",value:"Equivalência: grau superior"},{label:"Curso técnico",value:"Equivalência: curso técnico"},{label:"Outro nível",value:"Equivalência: outro nível"}]},
+ {key:"f_apostila",when:function(a){return a.objetivo==="equivalencia"||a.objetivo==="nacionalidade"||a.objetivo==="reagrupamento";},q:function(){return "Os teus documentos estrangeiros já têm apostila e tradução? É dos pontos que mais atrasa processos — se não tiverem, incluímos esse caminho no plano.";},chips:[{label:"Sim, apostilados",value:"Documentos apostilados/traduzidos"},{label:"Alguns sim, outros não",value:"Apostilas/traduções parciais"},{label:"Ainda não",value:"Sem apostilas/traduções ainda"},{label:"Não sei o que é",value:"Precisa explicação apostila/tradução"}]},
+ {key:"f_finalidade",when:function(a){return a.objetivo==="equivalencia"||a.objetivo==="trabalhar-estudar";},q:function(){return "Qual é o objetivo principal: trabalhar, estudar ou os dois? Assim ordenamos os documentos pela prioridade certa para ti.";},chips:[{label:"Trabalhar",value:"Finalidade: trabalhar"},{label:"Estudar",value:"Finalidade: estudar"},{label:"Trabalhar e estudar",value:"Finalidade: trabalhar e estudar"},{label:"Ordem profissional",value:"Finalidade: ordem profissional"}]},
+ {key:"f_oferta",when:function(a){return a.objetivo==="trabalhar-estudar";},q:function(){return "Já tens oferta de trabalho ou matrícula, ou ainda estás à procura? Se já houver prazo de empresa/escola, montamos a instalação a pensar nessa data.";},chips:[{label:"Já tenho oferta/matrícula",value:"Já tem oferta ou matrícula"},{label:"Estou à procura",value:"À procura de trabalho/curso"},{label:"Começo em breve",value:"Começo próximo com prazo"}]},
+ {key:"f_area_outro",when:function(a){return a.objetivo==="outro";},q:function(){return "Conta-me um pouco mais: o teu caso é mais de residência, família, trabalho/estudos ou documentos do dia a dia? Quero encaminhar-te para a equipa certa.";},chips:[{label:"Residência / AIMA",value:"Outro: residência/AIMA"},{label:"Família",value:"Outro: família"},{label:"Trabalho / estudos",value:"Outro: trabalho/estudos"},{label:"Documentos do dia a dia",value:"Outro: documentos"}]},
+ {key:"temNif",extraId:"nif",q:function(){return "Agora vou perguntar-te, um a um, pelos documentos de instalação. Só entra no teu plano o que disseres que precisas — o que já tens não é cobrado.\n\nQueres incluir tirar o NIF (+59 €)? É a base para trabalhar, abrir conta e quase todos os registos. Se já tens, diz não com toda a tranquilidade.";},chips:[{label:"Sim, incluir NIF",value:"need"},{label:"Não, já tenho / não quero",value:"have"}]},
+ {key:"temNiss",extraId:"niss",q:function(){return "E o NISS, o número da Segurança Social (+49 €)? Sem ele não há descontos nem contrato formal. Queres que tratemos disso contigo, ou já tens?";},chips:[{label:"Sim, incluir NISS",value:"need"},{label:"Não, já tenho / não quero",value:"have"}]},
+ {key:"temUtente",extraId:"utente",q:function(){return "Número de utente e inscrição no centro de saúde (+49 €): queres incluir? É o que te dá acesso ao SNS na tua área. Se já tens, fica de fora.";},chips:[{label:"Sim, incluir utente",value:"need"},{label:"Não, já tenho / não quero",value:"have"}]},
+ {key:"temBanco",extraId:"banco",q:function(){return "Conta bancária em Portugal (+39 €): queres que acompanhemos a abertura? Ajuda a receber salário e a comprovar meios. Se já tens conta, diz não.";},chips:[{label:"Sim, incluir conta bancária",value:"need"},{label:"Não, já tenho / não quero",value:"have"}]},
+ {key:"temMorada",extraId:"morada",q:function(){return "Por fim, comprovativo de morada e orientação sobre morada fiscal (+39 €): queres incluir? É pedido em vários registos. Se já tens resolvido, não entra e não pagas.";},chips:[{label:"Sim, incluir morada",value:"need"},{label:"Não, já tenho / não quero",value:"have"}]},
+ {key:"prazo",q:function(){return "Há algum prazo a apertar — título, visto, início de trabalho ou matrícula? Se houver, marcamos o teu caso como prioritário na revisão.";},
   chips:[{label:"Menos de 30 dias",value:"Menos de 30 dias"},{label:"1 a 3 meses",value:"1 a 3 meses"},{label:"Mais de 3 meses",value:"Mais de 3 meses"},{label:"Sem prazo / não sei",value:"Sem prazo definido"}]},
- {key:"familia",q:function(){return "O processo é só para ti ou também para família?";},
+ {key:"familia",q:function(){return "O processo é só para ti ou também envolve família? Pergunto para a checklist e os documentos virem logo completos para todos.";},
   chips:[{label:"Só para mim",value:"Individual"},{label:"Com cônjuge",value:"Com cônjuge"},{label:"Com filhos",value:"Com filhos"},{label:"Família toda",value:"Família"}]},
  {key:"email",q:function(){return "Por fim: qual é o teu e-mail para o acompanhamento do processo? Recebes um aviso sempre que o estado mudar e um resumo regular — de 15 em 15 dias ou mensal, tu escolhes depois — mesmo quando estiver só em aguardo. (Os documentos nunca vão por e-mail — só o resumo e a ligação segura. A newsletter informativa é separada e opcional.)\n\nDepois disto pagas na Stripe para começares o processo: hoje a entrada + a 1.ª mensalidade.";},type:"text",ph:"nome@exemplo.com"}
 ];
 
+function acknowledgement(s,value){
+  var acks={
+    nacionalidade:"Perfeito, obrigado. Já consigo orientar melhor a tua via.",
+    onde:"Entendido. Isso já me diz por onde começamos.",
+    situacao:"Obrigado pela honestidade — é exatamente assim que conseguimos ajudar bem.",
+    objetivo:"Boa, é isso mesmo que vamos tratar contigo. Agora vou filtrar só com perguntas do teu caso, para o plano sair certinho.",
+    f_caduca:(value.indexOf("caducado")>-1||value.indexOf("menos de 30")>-1)?"Obrigado por dizeres já. Com esse prazo, o teu caso fica assinalado como urgente — não te preocupes, é para isso que estamos aqui.":"Ótimo, ainda temos margem para preparar tudo com calma e bem feito.",
+    f_agendamento:"Perfeito, isso evita duplicarmos passos.",
+    f_mudancas:"Obrigado — registei. Essas mudanças entram na checklist para os dados ficarem atualizados.",
+    f_entrada:"Entendido. A forma de entrada é mesmo a peça-chave aqui.",
+    f_submetido:value.indexOf("recusado")>-1?"Lamento que já tenhas passado por uma recusa. Vamos perceber o que aconteceu e preparar melhor desta vez, com a equipa jurídica a rever.":"Perfeito, partimos daí.",
+    f_quem_vem:"Que bonito — reunir a família é dos processos que mais nos motiva. Vamos organizar isto com muito cuidado.",
+    f_rendimentos:"Obrigado. Se for preciso reforçar esta parte, dizemos-te exatamente como, sem rodeios.",
+    f_brasileiro:value.indexOf("Não é")>-1?"Obrigado por confirmares. Nesse caso a nossa equipa confirma a via certa para ti antes de avançares — não queremos vender-te o serviço errado.":"Perfeito, então estamos no caminho certo.",
+    f_direitos:"Boa escolha esclarecer já. Fica registado exatamente como queres.",
+    temNif:value==="need"?"Combinado, o NIF entra no teu plano.":"Perfeito, já tens — não entra nem é cobrado.",
+    temNiss:value==="need"?"Combinado, tratamos do NISS contigo.":"Ótimo, fica de fora e não pagas.",
+    temUtente:value==="need"?"Combinado, incluímos utente e centro de saúde.":"Perfeito, não incluímos nem cobramos.",
+    temBanco:value==="need"?"Combinado, acompanhamos a abertura da conta.":"Ótimo, já tens conta — fica de fora.",
+    temMorada:value==="need"?"Combinado, tratamos da morada contigo.":"Perfeito, resolvido — não entra no plano.",
+    prazo:value==="Menos de 30 dias"?"Registado como urgente. Respira — vamos organizar isto por prioridade.":"Obrigado, ajuda-nos a planear os tempos contigo.",
+    familia:"Perfeito. Já tenho quase tudo para montar o teu plano."
+  };
+  return acks[s.key]||"Obrigado, registei. Cada resposta destas deixa o teu plano mais certo para ti.";
+}
+function filterLines(){
+  var labels={f_caduca:"Prazo do título",f_agendamento:"Agendamento",f_mudancas:"Mudanças",f_base:"Base do caso",f_entrada:"Entrada em Portugal",f_tempo_pt:"Tempo em Portugal",f_atividade:"Atividade atual",f_submetido:"Pedidos anteriores",f_quem_vem:"Quem vem",f_onde_familia:"Onde está a família",f_rendimentos:"Rendimentos",f_alojamento:"Alojamento",f_brasileiro:"Nacionalidade brasileira",f_titulo_valido:"Título válido",f_direitos:"Direitos pretendidos",f_quitacao:"Quitação eleitoral",f_via_nac:"Via de nacionalidade",f_anos_legal:"Tempo legal",f_lingua:"Língua portuguesa",f_morada_fiscal:"Morada comprovável",f_para_que:"Finalidade do NIF",f_representante:"Residência/representante fiscal",f_vinculo:"Vínculo de trabalho",f_empregador:"Origem do pedido NISS",f_centro_saude:"Centro de saúde",f_rend_banco:"Rendimentos para o banco",f_habitacao:"Habitação",f_junta:"Atestado da junta",f_nivel:"Nível de habilitações",f_apostila:"Apostilas/traduções",f_finalidade:"Finalidade",f_oferta:"Oferta/matrícula",f_area_outro:"Área do caso"};
+  return Object.keys(labels).filter(function(k){return answers[k];}).map(function(k){return labels[k]+": "+answers[k];});
+}
+function urgencyNote(){
+  if(answers.f_caduca&&answers.f_caduca.indexOf("caducado")>-1)return "⚠️ Urgência: o teu título já caducou. Priorizamos a revisão e a preparação para regularizar o quanto antes pelos canais oficiais.";
+  if((answers.f_caduca&&answers.f_caduca.indexOf("menos de 30")>-1)||answers.prazo==="Menos de 30 dias")return "⚠️ Urgência: prazo inferior a 30 dias. O teu caso fica marcado como prioritário na revisão.";
+  if(answers.f_centro_saude==="Precisa de utente em breve")return "Prioridade: precisas do número de utente em breve — tratamos esse passo primeiro.";
+  if(answers.f_oferta==="Começo próximo com prazo")return "Prioridade: tens um começo próximo — ordenamos os documentos a pensar nessa data.";
+  return "Sem urgência assinalada: preparamos tudo com calma, mas sem deixar prazos passar.";
+}
+function tailoredDocs(){
+  var docs=(CHECKLISTS[answers.objetivo]||CHECKLISTS.outro).map(function(x){return x[0];});
+  function add(d){if(docs.indexOf(d)<0)docs.push(d);}
+  if(answers.f_agendamento==="Já tem agendamento")add("Comprovativo do agendamento existente");
+  if(answers.f_mudancas&&answers.f_mudancas!=="Sem mudanças relevantes")add("Comprovativos das mudanças (nova morada/emprego/estado civil)");
+  if(answers.f_submetido==="Pedido anterior recusado")add("Decisão de recusa anterior, para a equipa jurídica analisar");
+  if(answers.f_rendimentos)add("Comprovativos de rendimentos do agregado (recibos/IRS/contrato)");
+  if(answers.f_alojamento)add("Comprovativo de alojamento adequado");
+  if(answers.f_quitacao)add("Certidão de quitação eleitoral (para o certificado de nacionalidade)");
+  if(answers.f_apostila&&answers.f_apostila!=="Documentos apostilados/traduzidos")add("Apostilas e traduções dos documentos estrangeiros em falta");
+  if(answers.f_morada_fiscal&&answers.f_morada_fiscal!=="Comprovativo de morada disponível")add("Comprovativo de morada a tratar (contrato/atestado/fatura)");
+  if(selectedExtras.nif)add("Documentos para emissão do NIF");
+  if(selectedExtras.niss)add("Documentos para emissão do NISS");
+  if(selectedExtras.utente)add("Documentos para número de utente / centro de saúde");
+  if(selectedExtras.banco)add("Documentos para abertura de conta bancária");
+  if(selectedExtras.morada)add("Documentos para comprovativo de morada / morada fiscal");
+  return docs;
+}
+function planUrl(){
+  var extras=selectedExtraList().map(function(x){return x.id;}).join(",");
+  var q="?plano="+encodeURIComponent(answers.objetivo||"outro")+"&extras="+encodeURIComponent(extras)+
+    "&nome="+encodeURIComponent((answers.nome||"").split(" ")[0])+
+    "&resumo="+encodeURIComponent(filterLines().join(" | "))+
+    "&urgencia="+encodeURIComponent(urgencyNote());
+  return q+"#plano-detalhe";
+}
+
 function askStep(){
   if(stepIndex>=STEPS.length){finish();return;}
   var s=STEPS[stepIndex];
+  if(s.when&&!s.when(answers)){stepIndex++;askStep();return;}
   if(s.key==="objetivo"&&preset){
     answers.objetivo=preset.id;
     botSay("Vi que queres tratar de: "+preset.t+". Boa — vou orientar a triagem para isso.",function(){stepIndex++;askStep();});
     return;
   }
+  if(s.extraId&&EXTRA_BY_GOAL[answers.objetivo]===s.extraId){selectedExtras[s.extraId]=true;answers[s.key]="need";stepIndex++;askStep();return;}
   awaitingText=!!s.type;
   input.placeholder=s.ph||"Escreve a tua resposta…";
   botSay(s.q(answers),function(){setChips(s.chips||[]);});
@@ -1225,9 +1447,13 @@ function answer(value,label){
   if(s.key==="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)){
     addMsg(value,"user");botSay("Esse e-mail não parece completo. Podes confirmar? Exemplo: nome@exemplo.com");return;
   }
-  answers[s.key]=value;addMsg(label||value,"user");setChips([]);stepIndex++;
+  answers[s.key]=value;addMsg(label||value,"user");setChips([]);
+  if(s.extraId){if(value==="need")selectedExtras[s.extraId]=true;else delete selectedExtras[s.extraId];updateComboUI();}
+  stepIndex++;
   setStage("triagem",Math.round(stepIndex/STEPS.length*25));
-  askStep();
+  var ack=acknowledgement(s,value);
+  if(ack&&stepIndex<STEPS.length){botSay(ack,function(){askStep();});}
+  else askStep();
 }
 form.addEventListener("submit",function(e){
   e.preventDefault();var v=input.value.trim();if(!v)return;input.value="";
@@ -1244,7 +1470,7 @@ function presetGoal(svc){
 }
 function restart(svc){
   answers={};stepIndex=0;files=[];checklist=[];preset=svc||null;
-  paid=false;fichaDone=false;payAmount=0;payBase=79;selectedExtras={};
+  paid=false;fichaDone=false;payAmount=0;payBase=79;selectedExtras={};triageFinished=false;chatPackageEl=null;
   monthlyAmount=39;monthlyMax=4;
   emailFreq="15 dias";newsletterOptIn=false;newsletterEmail="";
   if(typeof setEmailFreq==="function")setEmailFreq("15 dias");
@@ -1274,10 +1500,11 @@ function finish(){
     notes.push("Documentos emitidos no teu país normalmente precisam de apostila e tradução — tratamos disso contigo.");
   if(answers.prazo==="Menos de 30 dias")
     notes.push("Com menos de 30 dias de prazo, este caso fica marcado como urgente para revisão.");
-  /* nada é pré-marcado: sem marcação, sem cobrança do extra */
+  if(EXTRA_BY_GOAL[answers.objetivo])selectedExtras[EXTRA_BY_GOAL[answers.objetivo]]=true;
+  triageFinished=true;
   payBase=79;monthlyAmount=39;monthlyMax=4;payAmount=todayTotal();
   var plan="plano com "+comboLabel()+" (hoje "+todayTotal()+" €: entrada + 1.ª mensalidade"+(separateSum()?" + extras separados":"")+"; depois 39 €/mês até 4 mensalidades no total, total máximo de "+maxTotal()+" €)";
-  botSay("Obrigado, "+answers.nome.split(" ")[0]+"! Os teus dados estão preenchidos.\n\nProcesso "+caseCode+" · "+GOAL_LABEL[answers.objetivo]+"\n"+(notes.length?notes.join("\n")+"\n":"")+"Pelo teu perfil, o acompanhamento é no "+plan+", com os honorários dos nossos advogados à parte.\n\nO próximo passo é pagares na Stripe ("+comboLabel()+"): hoje "+todayTotal()+" € no total — entrada + 1.ª mensalidade no botão principal"+(separateSum()?", e os extras marcados em botões separados":"")+". Antes de pagares, marca nas caixinhas só o que queres e precisas (NIF, NISS, utente, banco, morada) — o que ficar desmarcado não é cobrado. Depois de pagares, volta aqui e toca em “Já paguei” para preencheres as fichas; a nossa equipa confirma o pagamento recebido.");
+  botSay("Obrigado, "+answers.nome.split(" ")[0]+", por contares tudo com calma 💚 Já filtrei o teu caso e montei o plano só para ti — não tens de descer e escolher outra vez.\n\nResumo do que percebi:\n• Objetivo: "+GOAL_LABEL[answers.objetivo]+"\n"+filterLines().map(function(l){return "• "+l;}).join("\n")+"\n• "+urgencyNote()+(notes.length?"\n"+notes.join("\n"):"")+"\n\nProcesso "+caseCode+". Logo aqui em baixo fica o teu pacote: o que vamos fazer, o que já incluí pelo que disseste, documentos, valores parcelados, tempo aproximado e botão para pagar. Se tocares em \u201cVer o meu plano completo\u201d, abre outra aba bonita só com o teu plano, para leres com calma e pagares lá. Depois de pagares, volta aqui e toca em \u201cJá paguei\u201d para preencheres as fichas; a nossa equipa confirma o pagamento recebido.",function(){renderChatPackage();});
   document.getElementById("caseCode").textContent=caseCode;
   document.getElementById("resultSummary").textContent=
     answers.nome+" · "+answers.nacionalidade+" · "+answers.onde+" · "+answers.situacao+" · Prazo: "+answers.prazo+" · "+answers.familia+".";
@@ -1290,7 +1517,7 @@ function finish(){
   renderChecklist();
   document.getElementById("result").classList.add("show");
   setStage("pagamento",35);
-  setTimeout(function(){document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});},700);
+  /* sem scroll automático: o pacote e o pagamento ficam aqui no chat */
 }
 function assignedDocs(){
   var set={};files.forEach(function(f){if(f.doc)set[f.doc]=true;});return set;
@@ -1381,7 +1608,7 @@ function summaryText(){
   var lines=["Processo "+caseCode+" — Travessia Apoio à Legalização (pré-análise IA)",
    "Nome: "+answers.nome,"Nacionalidade: "+answers.nacionalidade,"Onde está: "+answers.onde,
    "Situação: "+answers.situacao,"Objetivo: "+GOAL_LABEL[answers.objetivo],
-   "Prazo: "+answers.prazo,"Âmbito: "+answers.familia,"E-mail: "+answers.email,"","Checklist:"];
+   "Prazo: "+answers.prazo,"Âmbito: "+answers.familia,"E-mail: "+answers.email,"","Filtragem do caso:"].concat(filterLines()).concat([urgencyNote(),"","Checklist:"]);
   checklist.forEach(function(item,i){lines.push((got[i]?"[x] ":"[ ] ")+item[0]);});
   lines.push("","Pacote escolhido: "+comboLabel(),
    "Base (abertura e inicialização do processo): "+payBase+" €",
@@ -1549,6 +1776,37 @@ document.getElementById("newsletterCancel").addEventListener("click",function(){
 });
 renderMail("analise");
 setEmailFreq("15 dias");
+
+
+function renderPlanDetail(){
+  var q=new URLSearchParams(location.search);
+  if(!q.get("plano"))return;
+  var goal=q.get("plano");answers.objetivo=GOAL_LABEL[goal]?goal:"outro";
+  selectedExtras={};
+  (q.get("extras")||"").split(",").filter(Boolean).forEach(function(id){selectedExtras[id]=true;});
+  var info=PACKAGE_INFO[answers.objetivo]||PACKAGE_INFO.outro;
+  var nome=q.get("nome")||"";
+  document.getElementById("planTitle").textContent="Plano "+GOAL_LABEL[answers.objetivo]+(nome?" — para ti, "+nome:"");
+  document.getElementById("planIntro").textContent=info.desc+" Preparamos tudo contigo, passo a passo, com acompanhamento por e-mail e validação da nossa equipa jurídica.";
+  var inc=selectedExtraList(),fora=excludedExtraList(),sep=separateExtras();
+  document.getElementById("planIncluded").innerHTML="<ul><li>✓ <strong>"+escHtml(GOAL_LABEL[answers.objetivo])+"</strong> — acompanhamento administrativo completo, checklist personalizada, conferência de documentos e prazos.</li>"+
+    (inc.length?inc.map(function(x){return "<li>✓ <strong>"+escHtml(x.t)+"</strong> — "+((isPacote()&&x.pack)?"incluído no Pacote Chegada Completo (poupança de 96 €)":"+"+x.price+" €, pagamento separado na Stripe")+"</li>";}).join(""):"<li>Nenhum extra incluído — disseste que já tens ou não queres.</li>")+"</ul>"+
+    "<p class='small-note'>Ficou de fora (não cobrado): "+(fora.length?fora.map(function(x){return escHtml(x.t);}).join(", "):"nada")+".</p>";
+  var resumo=(q.get("resumo")||"").split(" | ").filter(Boolean);
+  document.getElementById("planFilter").innerHTML=(resumo.length?"<ul>"+resumo.map(function(l){return "<li>"+escHtml(l)+"</li>";}).join("")+"</ul>":"<p>Plano montado a partir da triagem no chat.</p>")+
+    (q.get("urgencia")?"<p><strong>"+escHtml(q.get("urgencia"))+"</strong></p>":"");
+  document.getElementById("planDocs").innerHTML="<ul>"+tailoredDocs().map(function(d){return "<li>"+escHtml(d)+"</li>";}).join("")+"</ul><p class='small-note'>Lista orientativa; a lista oficial é confirmada pela equipa jurídica antes da submissão.</p>";
+  document.getElementById("planToday").textContent=todayTotal()+" € hoje";
+  document.getElementById("planValues").innerHTML="<p>Botão principal: <strong>"+(isPacote()?"Pacote Chegada Completo":"Só Legalização")+" — "+mainToday()+" € hoje</strong> ("+mainEntry()+" € de entrada + 39 € da 1.ª mensalidade)"+(separateSum()?"<br>Extras separados: <strong>"+separateSum()+" €</strong>":"")+"<br>Depois: <strong>39 €/mês até 4 mensalidades no total</strong><br>Total máximo: <strong>"+maxTotal()+" €</strong>, IVA incluído. Só parcelado — quando o processo termina ou atinges o teto, paras de pagar.</p>";
+  document.getElementById("planTime").innerHTML="<strong>"+escHtml(info.time)+"</strong> Sem garantia — depende da entidade competente."+(info.src?" <a href='"+info.src+"' target='_blank' rel='noopener'>Fonte oficial / lei</a>":"");
+  document.getElementById("planActions").innerHTML='<a class="btn btn-primary" href="'+(isPacote()?STRIPE_MAIN.pacote:STRIPE_MAIN.solo)+'" target="_blank" rel="noopener">Pagar '+(isPacote()?"Pacote Chegada Completo":"Só Legalização")+' na Stripe — '+mainToday()+' € hoje</a>'+
+    sep.map(function(x){return '<a class="btn btn-teal" href="'+x.url+'" target="_blank" rel="noopener">Pagar extra '+escHtml(x.t)+' — '+x.price+' €</a>';}).join("")+
+    '<a class="btn btn-ghost" href="#triagem">Voltar à triagem</a>';
+  document.getElementById("plano-detalhe").classList.add("show");
+  updateComboUI();
+  setTimeout(function(){document.getElementById("plano-detalhe").scrollIntoView({behavior:"smooth"});},80);
+}
+renderPlanDetail();
 
 setStage("triagem",0);
 askStep();
