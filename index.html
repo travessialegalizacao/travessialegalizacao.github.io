@@ -408,7 +408,7 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
           <a class="btn btn-primary" href="#triagem">Falar com a assistente</a>
           <a class="btn btn-ghost" href="#precos">Ver preços mensais</a>
         </div>
-        <p class="hero-note">Começas por preencher os teus dados. Depois pagas de forma segura na Stripe — hoje a entrada + a 1.ª mensalidade — e, com o pagamento feito, preenches as fichas e envias os documentos. A partir daí recebes por e-mail cada mudança de estado e um resumo regular do processo — mesmo quando ainda está em aguardo. Tratamos de tudo por ti, com a nossa equipa e parceiros especializados.</p>
+        <p class="hero-note">Começas por preencher os teus dados. Depois pagas de forma segura na Stripe — hoje a entrada + a 1.ª mensalidade — e, depois de a nossa equipa confirmar o pagamento recebido, recebes as fichas e o link seguro para enviares os documentos. A partir daí recebes por e-mail cada mudança de estado e um resumo regular do processo — mesmo quando ainda está em aguardo. Tratamos de tudo por ti, com a nossa equipa e parceiros especializados.</p>
       </div>
       <figure class="hero-media">
         <div class="hero-img">
@@ -482,7 +482,7 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
           <div class="pkg-time" id="planTime" style="background:color-mix(in srgb,var(--mustard) 14%,transparent);border-radius:12px;padding:12px;margin:16px 0"></div>
           <p class="small-note">Preços com IVA incluído. Honorários dos nossos advogados e taxas oficiais, quando existirem, são apresentados antes — nunca escondidos. O tempo é aproximado e depende da entidade competente; não prometemos aprovação nem agendamento.</p>
           <div class="plan-actions" id="planActions"></div>
-          <p class="small-note" style="margin-top:14px">Depois de pagares na Stripe, volta à página da triagem e toca em “Já paguei” para preencheres as fichas e enviares os documentos. A nossa equipa confirma o pagamento recebido.</p>
+          <p class="small-note" style="margin-top:14px">Depois de pagares na Stripe, indica-nos o e-mail usado no pagamento para confirmarmos o valor recebido. As fichas e o envio de documentos só são libertados depois dessa confirmação — nunca por autodeclaração nesta página.</p>
         </div>
       </div>
     </div>
@@ -492,7 +492,7 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
     <div class="wrap">
       <div class="sec-head">
         <h2>Triagem gratuita com a assistente</h2>
-        <p>Primeiro preenches os teus dados no chat. Depois fazes o pagamento inicial na Stripe — hoje a entrada + a 1.ª mensalidade — e só então preenches as fichas e envias os documentos.</p>
+        <p>Primeiro preenches os teus dados no chat. Depois fazes o pagamento inicial na Stripe — hoje a entrada + a 1.ª mensalidade — e só depois de confirmarmos o pagamento recebido é que recebes as fichas e o link seguro para enviares os documentos.</p>
       </div>
       <div class="chat-layout">
         <div>
@@ -502,7 +502,7 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
             <ol class="timeline" id="timeline">
               <li data-stage="triagem"><span class="st">1</span><div><b>Os teus dados</b><span>Triagem: nacionalidade, situação e objetivo</span></div></li>
               <li data-stage="pagamento"><span class="st">2</span><div><b>Pagamento inicial</b><span>Stripe: hoje entrada + 1.ª mensalidade, por cartão/carteira digital</span></div></li>
-              <li data-stage="fichas"><span class="st">3</span><div><b>Fichas do processo</b><span>Dados completos, já pré-preenchidos da triagem</span></div></li>
+              <li data-stage="fichas"><span class="st">3</span><div><b>Fichas do processo</b><span>Libertadas só depois da confirmação do pagamento</span></div></li>
               <li data-stage="documentos"><span class="st">4</span><div><b>Envio e conferência</b><span>Checklist personalizada e pré-análise pela IA</span></div></li>
               <li data-stage="advogado"><span class="st">5</span><div><b>Revisão jurídica</b><span>Validação jurídica e representação</span></div></li>
               <li data-stage="pedido"><span class="st">6</span><div><b>Pedido / agendamento</b><span>Canais oficiais, com acompanhamento</span></div></li>
@@ -515,7 +515,7 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
           <div class="panel" style="margin-top:16px">
             <h3>Os teus documentos em segurança</h3>
             <p>Os documentos só são pedidos depois do pagamento confirmado. São enviados por link seguro, ficam encriptados e separados por cliente, com acesso apenas da equipa administrativa e dos nossos advogados. O e-mail serve só para avisos — nunca para anexar passaportes ou títulos de residência.</p>
-            <p style="margin-bottom:0;font-size:.88rem;color:var(--muted)">Nesta página, os ficheiros que escolheres ficam apenas no teu navegador — nada é enviado nem guardado aqui.</p>
+            <p style="margin-bottom:0;font-size:.88rem;color:var(--muted)">Nesta página não há envio de documentos: o link seguro só é enviado depois de confirmarmos o pagamento recebido na Stripe.</p>
           </div>
         </div>
 
@@ -539,7 +539,7 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
 
       <div class="result" id="result">
         <div class="panel pay-panel" id="payPanel">
-          <h3>Pagamento para começar o processo <span class="case-code" id="payCaseCode"></span></h3>
+          <h3>Pagamento para começar o processo</h3>
           <div class="pay-extras">
             <h4>Antes de pagares: marca só o que queres e precisas</h4>
             <p><strong>As caixinhas começam todas desmarcadas.</strong> A base é só a legalização (AIMA). Se já tens NIF, NISS ou o resto — ou simplesmente não queres — <strong>deixa a caixinha desmarcada: esse item não é cobrado</strong>. Marca apenas o que queres que tratemos por ti; os botões de pagamento da Stripe e o total máximo atualizam na hora. A mensalidade não muda.</p>
@@ -553,7 +553,7 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
           <div class="pay-grid">
             <div>
               <p id="payIntro">Os teus dados estão preenchidos. Para abrirmos o processo, paga na Stripe: hoje a entrada + a 1.ª mensalidade, por cartão ou carteira digital. As mensalidades seguintes ficam na mesma subscrição, até ao teto do plano.</p>
-              <div class="locked-note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="5" y="11" width="14" height="9" rx="2" stroke="var(--terra)" stroke-width="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="var(--terra)" stroke-width="2.2"/></svg><span><strong>Fichas e documentos depois do pagamento.</strong> Não te pedimos nenhum documento antes de o processo estar aberto e pago. Depois de pagares na Stripe, volta aqui e toca em “Já paguei” para continuares nesta página; a nossa equipa confirma o pagamento recebido.</span></div>
+              <div class="locked-note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="5" y="11" width="14" height="9" rx="2" stroke="var(--terra)" stroke-width="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="var(--terra)" stroke-width="2.2"/></svg><span><strong>Fichas e documentos depois do pagamento.</strong> Não te pedimos nenhum documento antes de o processo estar aberto e pago. Depois de pagares na Stripe, indica-nos abaixo o e-mail usado no pagamento. Confirmamos o valor recebido e só então libertamos as fichas e o link seguro para os documentos.</span></div>
             </div>
             <div>
               <div class="ref-box">
@@ -569,8 +569,16 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
               </div>
               <div id="stripeExtras" aria-live="polite"></div>
               <p class="small-note" id="stripeExtrasNote">Extras marcados fora do pacote são pagos separadamente na Stripe, por MB WAY, Multibanco ou cartão. O que ficar desmarcado não é cobrado.</p>
-              <div class="pay-actions">
-                <button class="btn btn-ghost btn-sm" type="button" id="confirmPayBtn">Já paguei na Stripe — continuar</button>
+              <div id="payConfirmPanel" hidden>
+                <p class="small-note"><strong>Pagamento em curso.</strong> As fichas e o envio de documentos só são libertados depois de confirmarmos o pagamento recebido na Stripe. Indica o e-mail usado no pagamento para fazermos essa confirmação e te enviarmos os próximos passos.</p>
+                <form id="payConfirmForm">
+                  <label>E-mail usado no pagamento Stripe
+                    <input id="stripeEmail" type="email" autocomplete="email" placeholder="nome@exemplo.com" required>
+                  </label>
+                  <div class="pay-actions">
+                    <button class="btn btn-teal btn-sm" type="submit">Pedir confirmação do pagamento</button>
+                  </div>
+                </form>
               </div>
               <p class="pay-status" id="payStatus" role="status"></p>
               <p class="small-note">Pagamento seguro processado pela Stripe. O botão principal cobra hoje a entrada + a 1.ª mensalidade e deixa as mensalidades seguintes na subscrição, até ao máximo do plano.</p>
@@ -590,59 +598,6 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
           </div>
         </div>
 
-        <div id="unlockedArea" hidden>
-          <div class="panel" style="margin-bottom:26px">
-            <h3>Resumo do que contrataste</h3>
-            <div class="pay-breakdown" id="finalSummary" style="margin-top:6px"></div>
-          </div>
-          <div class="panel" style="margin-bottom:26px">
-            <h3>Fichas do processo</h3>
-            <p>Pagamento confirmado — agora sim. Completa a ficha com os dados que faltam; o nome e o e-mail já vêm da triagem. É com esta ficha que preparamos os formulários oficiais.</p>
-            <form id="fichaForm">
-              <div class="ficha-grid">
-                <label>Nome completo<input id="fichaNome" type="text" autocomplete="name" required></label>
-                <label>E-mail<input id="fichaEmail" type="email" autocomplete="email" required></label>
-                <label>Telemóvel<input id="fichaTelefone" type="tel" autocomplete="tel" placeholder="9XX XXX XXX" required></label>
-                <label>Morada em Portugal<input id="fichaMorada" type="text" autocomplete="street-address" placeholder="Rua, número, código postal, localidade" required></label>
-                <label>NIF (se já tiveres)<input id="fichaNif" type="text" inputmode="numeric" placeholder="9 dígitos"></label>
-                <label>Validade do título/visto atual<input id="fichaValidade" type="date"></label>
-              </div>
-              <div class="pay-actions">
-                <button class="btn btn-teal btn-sm" type="submit">Guardar ficha</button>
-              </div>
-              <p class="pay-status" id="fichaNote" role="status"></p>
-            </form>
-          </div>
-          <div class="panel" style="margin-bottom:26px">
-            <h3>Os teus e-mails de acompanhamento</h3>
-            <p style="margin-bottom:0">Processo aberto: vais receber um e-mail sempre que o estado mudar e um resumo <strong class="freq-label">de 15 em 15 dias</strong>, mesmo sem novidades, enquanto o processo estiver em aguardo ou em curso com a nossa equipa jurídica. Sem documentos em anexo — só o resumo e a ligação segura. Podes mudar a frequência para mensal e aderir (ou não) à newsletter informativa na secção <a href="#acompanhamento">Acompanhamento por e-mail</a>.</p>
-          </div>
-        <div class="result-grid">
-          <div class="panel">
-            <h3>A tua checklist <span class="case-code" id="caseCode"></span></h3>
-            <p id="resultSummary"></p>
-            <ul class="checklist" id="checklist"></ul>
-            <p class="small-note">Lista orientativa gerada na triagem. A lista oficial é confirmada pelos nossos advogados antes da submissão, porque os requisitos variam com a via e a entidade.</p>
-          </div>
-          <div class="panel">
-            <h3>Enviar documentos</h3>
-            <div class="drop" id="drop">
-              <b>Arrasta os ficheiros para aqui</b>
-              <p>PDF, JPG ou PNG · passaporte, título, comprovativos…</p>
-              <button class="btn btn-teal btn-sm" type="button" id="pickBtn">Escolher ficheiros</button>
-              <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.jpeg,.png" hidden>
-            </div>
-            <ul class="file-list" id="fileList"></ul>
-            <div class="analysis" id="analysis" role="status"></div>
-            <div class="result-actions">
-              <button class="btn btn-primary btn-sm" type="button" id="analyzeBtn">Fazer pré-análise</button>
-              <button class="btn btn-ghost btn-sm" type="button" id="copyBtn">Copiar resumo do caso</button>
-              <button class="btn btn-ghost btn-sm" type="button" id="emailBtn">Preparar e-mail de aviso</button>
-            </div>
-            <p class="small-note" id="actionNote">Depois da pré-análise, o dossiê fica pronto para os nossos advogados reverem e darem o OK jurídico.</p>
-          </div>
-        </div>
-        </div>
       </div>
     </div>
   </section>
@@ -909,9 +864,9 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
         <details><summary>Vocês tratam mesmo de tudo?</summary>
           <p>Sim — tratamos de tudo por ti: legalização, NIF, NISS, número de utente, centro de saúde, conta bancária e morada, com a nossa equipa, os nossos advogados e parceiros especializados em cada emissão. Tu entregas os documentos uma vez e acompanhas tudo por e-mail. As decisões finais são das entidades competentes.</p></details>
         <details><summary>Quando é que pago?</summary>
-          <p>Logo no início do processo, mas só depois de preencheres os teus dados na triagem. Pagas na Stripe, por cartão ou carteira digital: hoje a entrada + a 1.ª mensalidade do teu plano. As mensalidades seguintes ficam na mesma subscrição, até ao teto. Extras individuais marcados fora do pacote são pagos separadamente na Stripe, por MB WAY, Multibanco ou cartão. Depois de pagares, volta à página e toca em “Já paguei” para preencheres as fichas; a nossa equipa confirma o pagamento recebido.</p></details>
+          <p>Logo no início do processo, mas só depois de preencheres os teus dados na triagem. Pagas na Stripe, por cartão ou carteira digital: hoje a entrada + a 1.ª mensalidade do teu plano. As mensalidades seguintes ficam na mesma subscrição, até ao teto. Extras individuais marcados fora do pacote são pagos separadamente na Stripe, por MB WAY, Multibanco ou cartão. Depois de pagares, indica-nos o e-mail usado no pagamento: confirmamos o valor recebido na Stripe e só então libertamos as fichas e o link seguro para os documentos.</p></details>
         <details><summary>Como envio os meus documentos?</summary>
-          <p>Só depois do pagamento confirmado: primeiro preenches as fichas do processo e depois recebes um link seguro, com prazo de validade, para enviares os documentos. Eles ficam encriptados e separados por cliente. O e-mail é usado apenas para avisos, sem anexos sensíveis.</p></details>
+          <p>Só depois de confirmarmos o pagamento recebido na Stripe: recebes as fichas do processo e um link seguro, com prazo de validade, para enviares os documentos. Eles ficam encriptados e separados por cliente. O e-mail é usado apenas para avisos, sem anexos sensíveis.</p></details>
         <details><summary>E se a AIMA demorar muitos meses?</summary>
           <p>A mensalidade tem teto: 4 mensalidades no plano individual e 6 no familiar. Atingido o teto, continuas acompanhado sem pagar mais pelo mesmo processo.</p></details>
         <details><summary>Atendem todas as nacionalidades?</summary>
@@ -1110,8 +1065,8 @@ var GOAL_LABEL={primeira:"Legalização / autorização de residência",renovaca
 
 var chatBody=document.getElementById("chatBody"),chipsEl=document.getElementById("chips"),
  form=document.getElementById("chatForm"),input=document.getElementById("chatText");
-var answers={},stepIndex=0,caseCode="",checklist=[],files=[],preset=null,awaitingText=false;
-var paid=false,fichaDone=false,payAmount=0;
+var answers={},stepIndex=0,preset=null,awaitingText=false;
+var payAmount=0;
 var monthlyAmount=39,monthlyMax=4;
 var emailFreq="15 dias",newsletterOptIn=false,newsletterEmail="";
 var EXTRAS=[
@@ -1156,7 +1111,6 @@ function buildExtras(containerId){
     cb.checked=false; /* desmarcado por defeito: só paga quem marcar */
     cb.setAttribute("aria-label","Quero "+x.t+" por mais "+x.price+" euros na entrada");
     cb.addEventListener("change",function(){
-      if(paid){cb.checked=!!selectedExtras[x.id];return;}
       if(cb.checked)selectedExtras[x.id]=true;else delete selectedExtras[x.id];
       updateComboUI();
     });
@@ -1225,7 +1179,7 @@ function updateComboUI(){
     var on=!!selectedExtras[lab.getAttribute("data-extra")];
     lab.classList.toggle("active",on);
     var cb=lab.querySelector("input[type=checkbox]");
-    if(cb){cb.checked=on;cb.disabled=paid;}
+    if(cb){cb.checked=on;}
     var st=lab.querySelector(".state");
     if(st)st.textContent=on?(isPacote()&&x_pack(lab)?"✓ Marcado — incluído no Pacote Chegada":"✓ Marcado — pagamento separado na Stripe"):"Desmarcado — não pagas este item";
   });
@@ -1243,7 +1197,7 @@ function updateComboUI(){
     ?"Pacote Chegada Completo ativo: poupança de 96 € incluída no botão principal da Stripe."
     :(selectedExtraList().length?"Marca NIF + NISS + utente + banco e o Pacote Chegada Completo (poupança de 96 €) aplica-se sozinho.":"Nenhuma caixinha marcada: pagas só a legalização. Marca NIF + NISS + utente + banco para o Pacote Chegada Completo.");
   ["simPacoteBtn","payPacoteBtn","simClearBtn","payClearBtn","packSoloBtn","packChegadaBtn"].forEach(function(id){
-    var el=document.getElementById(id);if(el)el.disabled=paid;
+    var el=document.getElementById(id);if(el)el.disabled=false;
   });
   payAmount=todayTotal();
   var mainBtn=document.getElementById("stripeMainBtn");
@@ -1254,19 +1208,16 @@ function updateComboUI(){
   var exBox=document.getElementById("stripeExtras");
   if(exBox){exBox.innerHTML="";separateExtras().forEach(function(x){var a=document.createElement("a");a.className="btn btn-teal btn-sm stripe-extra-btn";a.href=x.url;a.target="_blank";a.rel="noopener";a.innerHTML="<span>Pagar extra "+x.t+" na Stripe</span><b>"+x.price+" €</b>";exBox.appendChild(a);});}
   var pb=document.getElementById("payBreakdown");if(pb)pb.innerHTML=breakdownHTML(79,39,4);
-  var fs=document.getElementById("finalSummary");
-  if(fs)fs.innerHTML="<div><span><strong>"+comboLabel()+"</strong></span><span></span></div>"+breakdownHTML(payBase,monthlyAmount,monthlyMax);
  renderChatPackage();
 }
 function applyPacote(){
-  if(paid)return;
   PACOTE_IDS.forEach(function(id){selectedExtras[id]=true;});
   updateComboUI();
 }
 buildExtras("simExtras");buildExtras("payExtras");
 document.getElementById("simPacoteBtn").addEventListener("click",applyPacote);
 document.getElementById("payPacoteBtn").addEventListener("click",applyPacote);
-function clearExtras(){if(paid)return;selectedExtras={};updateComboUI();}
+function clearExtras(){selectedExtras={};updateComboUI();}
 document.getElementById("simClearBtn").addEventListener("click",clearExtras);
 document.getElementById("payClearBtn").addEventListener("click",clearExtras);
 document.getElementById("packSoloBtn").addEventListener("click",function(){
@@ -1470,28 +1421,24 @@ function presetGoal(svc){
   else if(answers.objetivo){restart(svc);}
 }
 function restart(svc){
-  answers={};stepIndex=0;files=[];checklist=[];preset=svc||null;
-  paid=false;fichaDone=false;payAmount=0;payBase=79;selectedExtras={};triageFinished=false;chatPackageEl=null;
+  answers={};stepIndex=0;preset=svc||null;
+  payAmount=0;payBase=79;selectedExtras={};triageFinished=false;chatPackageEl=null;
   monthlyAmount=39;monthlyMax=4;
   emailFreq="15 dias";newsletterOptIn=false;newsletterEmail="";
   if(typeof setEmailFreq==="function")setEmailFreq("15 dias");
   if(typeof renderNewsletter==="function")renderNewsletter();
   chatBody.innerHTML="";setChips([]);
   document.getElementById("result").classList.remove("show");
-  document.getElementById("unlockedArea").hidden=true;
-  document.getElementById("fichaForm").reset();
+  document.getElementById("payConfirmPanel").hidden=true;
+  document.getElementById("payConfirmForm").reset();
   var ps=document.getElementById("payStatus");ps.className="pay-status";ps.textContent="";
-  var fn=document.getElementById("fichaNote");fn.className="pay-status";fn.textContent="";
-  var cb=document.getElementById("confirmPayBtn");cb.disabled=false;cb.textContent="Já paguei na Stripe — continuar";
   var ms=document.getElementById("monthlyStatus");ms.className="pay-status";ms.textContent="";
   updateComboUI();
-  renderFiles();setStage("triagem",0);askStep();
+  setStage("triagem",0);askStep();
 }
 document.getElementById("restartBtn").addEventListener("click",function(){restart(null);});
 
 function finish(){
-  caseCode="TRV-2026-"+String(Math.floor(1000+Math.random()*9000));
-  checklist=(CHECKLISTS[answers.objetivo]||CHECKLISTS.outro).slice();
   var notes=[];
   if(CPLP.indexOf(answers.nacionalidade)>-1&&answers.objetivo!=="estatuto")
     notes.push("Como cidadão da CPLP, pode haver uma via específica para ti — a nossa equipa jurídica confirma o enquadramento.");
@@ -1505,168 +1452,50 @@ function finish(){
   triageFinished=true;
   payBase=79;monthlyAmount=39;monthlyMax=4;payAmount=todayTotal();
   var plan="plano com "+comboLabel()+" (hoje "+todayTotal()+" €: entrada + 1.ª mensalidade"+(separateSum()?" + extras separados":"")+"; depois 39 €/mês até 4 mensalidades no total, total máximo de "+maxTotal()+" €)";
-  botSay("Obrigado, "+answers.nome.split(" ")[0]+", por contares tudo com calma 💚 Já filtrei o teu caso e montei o plano só para ti — não tens de descer e escolher outra vez.\n\nResumo do que percebi:\n• Objetivo: "+GOAL_LABEL[answers.objetivo]+"\n"+filterLines().map(function(l){return "• "+l;}).join("\n")+"\n• "+urgencyNote()+(notes.length?"\n"+notes.join("\n"):"")+"\n\nProcesso "+caseCode+". Logo aqui em baixo fica o teu pacote: o que vamos fazer, o que já incluí pelo que disseste, documentos, valores parcelados, tempo aproximado e botão para pagar. Se tocares em \u201cVer o meu plano completo\u201d, abre outra aba bonita só com o teu plano, para leres com calma e pagares lá. Depois de pagares, volta aqui e toca em \u201cJá paguei\u201d para preencheres as fichas; a nossa equipa confirma o pagamento recebido.",function(){renderChatPackage();});
-  document.getElementById("caseCode").textContent=caseCode;
-  document.getElementById("resultSummary").textContent=
-    answers.nome+" · "+answers.nacionalidade+" · "+answers.onde+" · "+answers.situacao+" · Prazo: "+answers.prazo+" · "+answers.familia+".";
-  document.getElementById("payCaseCode").textContent=caseCode;
+  botSay("Obrigado, "+answers.nome.split(" ")[0]+", por contares tudo com calma 💚 Já filtrei o teu caso e montei o plano só para ti — não tens de descer e escolher outra vez.\n\nResumo do que percebi:\n• Objetivo: "+GOAL_LABEL[answers.objetivo]+"\n"+filterLines().map(function(l){return "• "+l;}).join("\n")+"\n• "+urgencyNote()+(notes.length?"\n"+notes.join("\n"):"")+"\n\nLogo aqui em baixo fica o teu pacote: o que vamos fazer, o que já incluí pelo que disseste, documentos, valores parcelados, tempo aproximado e botão para pagar. Se tocares em \u201cVer o meu plano completo\u201d, abre outra aba bonita só com o teu plano, para leres com calma e pagares lá. Depois de pagares, indica-nos o e-mail usado no pagamento: confirmamos o valor recebido e só então libertamos as fichas e o link seguro para os documentos.",function(){renderChatPackage();});
   document.getElementById("monthlyValue").textContent="39,00 €/mês";
   document.getElementById("monthlyDate").textContent="Mesmo dia de cada mês";
   document.getElementById("monthlyMax").textContent="4 mensalidades no total";
-  document.getElementById("payIntro").textContent="Os teus dados estão preenchidos ("+GOAL_LABEL[answers.objetivo]+"). Confirma o teu combo acima e paga na Stripe: hoje a entrada + a 1.ª mensalidade por cartão ou carteira digital"+(separateSum()?"; os extras marcados fora do pacote têm botões separados (MB WAY, Multibanco ou cartão)":"")+". Depois volta aqui e toca em “Já paguei” para continuares.";
+  document.getElementById("payIntro").textContent="Os teus dados estão preenchidos ("+GOAL_LABEL[answers.objetivo]+"). Confirma o teu combo acima e paga na Stripe: hoje a entrada + a 1.ª mensalidade por cartão ou carteira digital"+(separateSum()?"; os extras marcados fora do pacote têm botões separados (MB WAY, Multibanco ou cartão)":"")+". Depois indica-nos o e-mail usado no pagamento para confirmarmos o valor recebido; as fichas e o link seguro para os documentos só são libertados depois dessa confirmação.";
   updateComboUI();
-  renderChecklist();
   document.getElementById("result").classList.add("show");
   setStage("pagamento",35);
   /* sem scroll automático: o pacote e o pagamento ficam aqui no chat */
 }
-function assignedDocs(){
-  var set={};files.forEach(function(f){if(f.doc)set[f.doc]=true;});return set;
-}
-function renderChecklist(){
-  var got=assignedDocs(),ul=document.getElementById("checklist");ul.innerHTML="";
-  checklist.forEach(function(item,i){
-    var li=document.createElement("li");if(got[i])li.className="got";
-    li.innerHTML="<span class='box'>"+(got[i]?"✓":"")+"</span><div><span class='doc-name'></span><small></small></div>";
-    li.querySelector(".doc-name").textContent=item[0];
-    li.querySelector("small").textContent=item[1];
-    ul.appendChild(li);
-  });
-  var done=Object.keys(got).length;
-  if(checklist.length&&paid)setStage("documentos",60+Math.round(done/checklist.length*25));
-}
-
-/* upload de documentos nesta página */
-var drop=document.getElementById("drop"),fileInput=document.getElementById("fileInput");
-document.getElementById("pickBtn").addEventListener("click",function(){fileInput.click();});
-fileInput.addEventListener("change",function(){addFiles(fileInput.files);fileInput.value="";});
-["dragover","dragenter"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over");});});
-["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over");});});
-drop.addEventListener("drop",function(e){addFiles(e.dataTransfer.files);});
-function fmtSize(n){return n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";}
-function addFiles(list){
-  Array.prototype.forEach.call(list,function(f){files.push({name:f.name,size:f.size,doc:""});});
-  renderFiles();
-}
-function renderFiles(){
-  var ul=document.getElementById("fileList");ul.innerHTML="";
-  files.forEach(function(f,i){
-    var li=document.createElement("li");
-    li.innerHTML="<div class='file-top'><span class='fname'></span><span class='fsize'></span>"+
-      "<button type='button' class='rm' aria-label='Remover ficheiro'>✕</button></div>";
-    li.querySelector(".fname").textContent=f.name;
-    li.querySelector(".fsize").textContent=fmtSize(f.size);
-    li.querySelector(".rm").addEventListener("click",function(){files.splice(i,1);renderFiles();renderChecklist();});
-    var sel=document.createElement("select");sel.setAttribute("aria-label","Que documento é este ficheiro?");
-    var o0=document.createElement("option");o0.value="";o0.textContent="Que documento é este?";sel.appendChild(o0);
-    checklist.forEach(function(item,idx){
-      var o=document.createElement("option");o.value=idx;o.textContent=item[0];
-      if(String(f.doc)===String(idx))o.selected=true;sel.appendChild(o);
-    });
-    sel.addEventListener("change",function(){f.doc=sel.value;renderChecklist();});
-    li.appendChild(sel);ul.appendChild(li);
-  });
-  renderChecklist();
-}
-
-document.getElementById("analyzeBtn").addEventListener("click",function(){
-  var box=document.getElementById("analysis");box.className="analysis show";
-  if(!files.length){
-    box.classList.add("warn");
-    box.innerHTML="<b>Ainda não há documentos.</b> Envia pelo menos o passaporte para começarmos a pré-análise.";
-    return;
-  }
-  var got=assignedDocs(),missing=[],issues=[];
-  checklist.forEach(function(item,i){if(!got[i])missing.push(item[0]);});
-  files.forEach(function(f){
-    if(f.doc==="")issues.push("“"+f.name+"” ainda não está identificado — diz-nos que documento é.");
-    if(f.size>10*1048576)issues.push("“"+f.name+"” tem mais de 10 MB — pedimos uma versão mais leve.");
-    if(!/\.(pdf|jpe?g|png)$/i.test(f.name))issues.push("“"+f.name+"” não é PDF/JPG/PNG — pode não ser aceite.");
-  });
-  var seen={},dups=[];
-  files.forEach(function(f){if(f.doc!==""){if(seen[f.doc])dups.push(checklist[f.doc][0]);seen[f.doc]=true;}});
-  dups.forEach(function(d){issues.push("Há mais do que um ficheiro para: "+d+". Confirma qual é o correto.");});
-  if(!missing.length&&!issues.length){
-    box.className="analysis show ok";
-    box.innerHTML="<b>Dossiê documentalmente completo.</b> Todos os itens da checklist estão identificados. "+
-      "Próximo passo: a nossa equipa jurídica faz a validação e confirma se o caso pode ser submetido.";
-    setStage("advogado",92);
-    addMsg("Pré-análise concluída: dossiê completo e pronto para a equipa jurídica rever.","bot");
-  }else{
-    box.classList.add("warn");
-    var html="<b>Pré-análise feita.</b> Faltam "+missing.length+" documento(s) da checklist.";
-    if(missing.length)html+="<ul>"+missing.map(function(m){return "<li>Em falta: "+m+"</li>";}).join("")+"</ul>";
-    if(issues.length)html+="<ul>"+issues.map(function(m){return "<li>"+m+"</li>";}).join("")+"</ul>";
-    html+="<p style='margin:10px 0 0'>Resolve estes pontos e volta a fazer a pré-análise. Só passamos à equipa jurídica quando estiver tudo conferido.</p>";
-    box.innerHTML=html;
-    addMsg("Fiz a pré-análise: ainda faltam "+missing.length+" documento(s). Vê o detalhe na caixa de envio — assim que estiver completo, passa para a equipa jurídica.","bot");
-  }
-  scrollChat();
+/* pagamento Stripe: sem desbloqueio por autodeclaração.
+   Fichas/documentos só depois de a equipa confirmar o pagamento recebido. */
+document.addEventListener("click",function(e){
+  var a=e.target.closest?e.target.closest('a[href*="buy.stripe.com"]'):null;
+  if(!a)return;
+  var panel=document.getElementById("payConfirmPanel");
+  if(panel)panel.hidden=false;
+  var st=document.getElementById("payStatus");
+  if(st){st.className="pay-status show ok";st.textContent="Pagamento em curso na Stripe. Quando terminares, indica aqui o e-mail usado no pagamento para confirmarmos o valor recebido. As fichas e o link seguro para os documentos só são libertados depois dessa confirmação.";}
 });
-
-function summaryText(){
-  var got=assignedDocs();
-  var lines=["Processo "+caseCode+" — Travessia Apoio à Legalização (pré-análise IA)",
-   "Nome: "+answers.nome,"Nacionalidade: "+answers.nacionalidade,"Onde está: "+answers.onde,
-   "Situação: "+answers.situacao,"Objetivo: "+GOAL_LABEL[answers.objetivo],
-   "Prazo: "+answers.prazo,"Âmbito: "+answers.familia,"E-mail: "+answers.email,"","Filtragem do caso:"].concat(filterLines()).concat([urgencyNote(),"","Checklist:"]);
-  checklist.forEach(function(item,i){lines.push((got[i]?"[x] ":"[ ] ")+item[0]);});
-  lines.push("","Pacote escolhido: "+comboLabel(),
-   "Base (abertura e inicialização do processo): "+payBase+" €",
-   "Incluído e cobrado: Legalização "+payBase+" €"+(selectedExtraList().length?"; "+selectedExtraList().map(function(x){return x.t+" +"+x.price+" €";}).join("; "):" (nenhuma caixinha marcada)")+(isPacote()?" · poupança Pacote Chegada Completo −96 € (aplicada automaticamente)":""),
-   "Ficou de fora (não cobrado): "+(excludedExtraList().length?excludedExtraList().map(function(x){return x.t+" 0 €";}).join("; "):"nada"),
-   "Pagamento Stripe: "+(paid?"cliente indicou já ter pago (a confirmar pela equipa)":"pendente")+" · hoje "+todayTotal()+" € (principal "+mainToday()+" €"+(separateSum()?" + extras separados "+separateSum()+" €":"")+")",
-   "Total máximo (entrada + 4 mensalidades + extras separados): "+maxTotal()+" €",
-   "Mensalidades: 39 €/mês, máximo 4 no total, na subscrição Stripe do plano principal",
-   "Ficha do processo: "+(fichaDone?"preenchida":"por preencher"),
-   "Acompanhamento por e-mail: aviso a cada mudança de estado + resumo "+(emailFreq==="mensal"?"mensal":"de 15 em 15 dias")+", mesmo sem novidades",
-   "Newsletter informativa: "+(newsletterOptIn?"aderiu ("+newsletterEmail+")":"não aderiu"),
-   "Ficheiros identificados: "+files.length,
-   "Nota: resumo de triagem. Validação jurídica pendente da equipa jurídica. Documentos não anexados a este e-mail.");
-  return lines.join("\n");
-}
-document.getElementById("copyBtn").addEventListener("click",function(){
-  var note=document.getElementById("actionNote");
-  function done(){note.textContent="Resumo copiado. Podes colá-lo num e-mail ou mensagem para a nossa equipa jurídica.";}
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(summaryText()).then(done,function(){note.textContent=summaryText();});
-  }else{note.textContent=summaryText();}
-});
-document.getElementById("emailBtn").addEventListener("click",function(){
-  var subject=encodeURIComponent("Novo processo "+caseCode+" — "+GOAL_LABEL[answers.objetivo]);
-  var body=encodeURIComponent(summaryText());
-  var a=document.createElement("a");a.href="mailto:travessialegalizacao@gmail.com?subject="+subject+"&body="+body;
+document.getElementById("payConfirmForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var stripeEmail=document.getElementById("stripeEmail").value.trim();
+  if(!stripeEmail)return;
+  var lines=[
+    "Olá Travessia,",
+    "",
+    "Fiz o pagamento na Stripe e peço a confirmação do valor recebido.",
+    "E-mail usado no pagamento Stripe: "+stripeEmail,
+    "Nome na triagem: "+(answers.nome||""),
+    "E-mail da triagem: "+(answers.email||""),
+    "Objetivo: "+(GOAL_LABEL[answers.objetivo]||answers.objetivo||""),
+    "Plano: "+comboLabel(),
+    "Hoje na Stripe: "+todayTotal()+" € (principal "+mainToday()+" €"+(separateSum()?" + extras separados "+separateSum()+" €":"")+")",
+    "Total máximo do plano: "+maxTotal()+" €, IVA incluído",
+    "",
+    "Aguardo a confirmação do pagamento para receber as fichas e o link seguro para os documentos. Não anexo documentos a este e-mail."
+  ];
+  var a=document.createElement("a");
+  a.href="mailto:travessialegalizacao@gmail.com?subject="+encodeURIComponent("Confirmar pagamento Stripe — "+comboLabel())+"&body="+encodeURIComponent(lines.join("\n"));
   document.body.appendChild(a);a.click();a.remove();
-  document.getElementById("actionNote").textContent=
-    "E-mail de aviso preparado na tua aplicação de correio para travessialegalizacao@gmail.com, só com o resumo — sem documentos anexados. Os documentos seguem apenas pelo link seguro.";
-});
-
-/* pagamento Stripe: dados -> checkout Stripe -> confirmação manual nesta página -> fichas/documentos */
-document.getElementById("confirmPayBtn").addEventListener("click",function(){
-  if(paid)return;
-  paid=true;
-  this.disabled=true;this.textContent="Já paguei ✓ — a confirmar pela equipa";
   var st=document.getElementById("payStatus");
   st.className="pay-status show ok";
-  st.textContent="Obrigado. Registámos que já pagaste na Stripe ("+comboLabel()+", hoje "+todayTotal()+" €). A nossa equipa confirma o pagamento recebido; entretanto podes preencher as fichas e enviar os documentos nesta página. Processo "+caseCode+".";
-  var ms=document.getElementById("monthlyStatus");if(ms){ms.className="pay-status show ok";ms.textContent="Mensalidades seguintes: 39,00 €/mês na subscrição Stripe, até 4 mensalidades no total.";}
-  updateComboUI();
-  document.getElementById("fichaNome").value=answers.nome||"";
-  document.getElementById("fichaEmail").value=answers.email||"";
-  document.getElementById("unlockedArea").hidden=false;
-  setStage("fichas",50);
-  addMsg("Obrigado por confirmares o pagamento na Stripe. A nossa equipa confirma o valor recebido e, entretanto, já podes preencher a ficha do processo e enviar os documentos da checklist. Eu faço a pré-análise e só depois passa para a equipa jurídica.\n\nA partir de agora, cada mudança de estado chega ao teu e-mail, com um resumo "+(emailFreq==="mensal"?"mensal":"de 15 em 15 dias")+" mesmo sem novidades.","bot");
-  setTimeout(function(){document.getElementById("unlockedArea").scrollIntoView({behavior:"smooth",block:"start"});},350);
-});
-document.getElementById("fichaForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  fichaDone=true;
-  var note=document.getElementById("fichaNote");
-  note.className="pay-status show ok";
-  note.textContent="Ficha guardada. Agora envia os documentos da checklist aqui em baixo.";
-  setStage("documentos",60);
-  addMsg("Ficha guardada. Agora envia os documentos — identificas cada ficheiro e eu confiro o que falta.","bot");
-  scrollChat();
+  st.textContent="Pedido de confirmação preparado na tua aplicação de correio. Assim que confirmarmos o pagamento recebido na Stripe, enviamos as fichas e o link seguro para os documentos para o e-mail indicado.";
 });
 
 /* acompanhamento por e-mail: estados, frequência e newsletter */
